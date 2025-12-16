@@ -1,0 +1,112 @@
+$primary: #2563eb;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$bg-light: #f9fafb;
+
+:host {
+    display: block;
+}
+
+.features-section {
+    padding: 5rem 1.5rem;
+    background-color: $bg-light;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+
+.features-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.025em;
+
+        @media (max-width: 768px) {
+            font-size: 2rem;
+        }
+    }
+
+    .values-list {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+
+        .value-item {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: $text-dark;
+            background: rgba($primary, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+    }
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 900px; // Optional: Limit width to keep cards from being too wide
+    margin: 0 auto; // Center the grid
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr; // Keep responsive for small mobile
+    }
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-icon {
+        font-size: 2rem;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover .card-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+        font-size: 1rem;
+        color: $text-light;
+        line-height: 1.6;
+        margin: 0;
+    }
+}

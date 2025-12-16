@@ -1,0 +1,22 @@
+<section class="features-section">
+    <div class="container">
+        <div class="features-header">
+            <h2 class="section-title">Pourquoi choisir notre plateforme ?</h2>
+            <div class="values-list">
+                <span class="value-item">✅ Simplification des démarches</span>
+                <span class="value-item">✅ Gain de temps</span>
+                <span class="value-item">✅ Transparence totale</span>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card" *ngFor="let feature of features">
+                <div class="card-icon" [style.background-color]="feature.color + '20'" [style.color]="feature.color">
+                    {{ feature.icon }}
+                </div>
+                <h3 class="card-title">{{ feature.title }}</h3>
+                <p class="card-text">{{ feature.text }}</p>
+            </div>
+        </div>
+    </div>
+</section>

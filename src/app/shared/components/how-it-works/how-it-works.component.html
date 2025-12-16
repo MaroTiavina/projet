@@ -1,0 +1,22 @@
+<section class="how-it-works-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="title">Comment ça marche ?</h2>
+            <p class="subtitle">Votre inscription en 4 étapes simples</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-item" *ngFor="let step of steps; let i = index; let last = last">
+                <div class="step-circle">
+                    <span class="step-number">{{ step.id }}</span>
+                    <div class="step-icon">{{ step.icon }}</div>
+                </div>
+                <div class="step-content">
+                    <h3 class="step-title">{{ step.title }}</h3>
+                    <p class="step-description">{{ step.description }}</p>
+                </div>
+                <div class="connector-line" *ngIf="!last"></div>
+            </div>
+        </div>
+    </div>
+</section>

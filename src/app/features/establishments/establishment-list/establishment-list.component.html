@@ -1,0 +1,65 @@
+<div class="establishment-page">
+    <!-- Hero Section -->
+    <section class="hero-small">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Nos Établissements</h1>
+            <p class="hero-subtitle">
+                Découvrez une large sélection d'écoles, d'universités et de centres de formation partenaires.
+            </p>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Rechercher par nom..." [(ngModel)]="searchTerm" (input)="onSearch()"
+                        class="search-input">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="container">
+
+            <!-- Category Filter Tabs (Optional visual aid) -->
+            <div class="category-tabs">
+                <a routerLink="/etablissements" [class.active]="!currentCategory" class="tab">Tous</a>
+                <a routerLink="/etablissements/universite" [class.active]="currentCategory === 'universite'"
+                    class="tab">Universités</a>
+                <a routerLink="/etablissements/formation" [class.active]="currentCategory === 'formation'"
+                    class="tab">Formations</a>
+                <a routerLink="/etablissements/institut" [class.active]="currentCategory === 'institut'"
+                    class="tab">Instituts</a>
+                <a routerLink="/etablissements/ecole" [class.active]="currentCategory === 'ecole'"
+                    class="tab">Ecoles</a>
+            </div>
+
+            <!-- Grid -->
+            <div class="establishments-grid" *ngIf="filteredEstablishments.length > 0; else noResults">
+                <div class="establishment-card" *ngFor="let establishment of filteredEstablishments">
+                    <div class="card-image" [style.background-image]="'url(' + establishment.imageUrl + ')'">
+                        <span class="category-badge">{{ establishment.category }}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">{{ establishment.name }}</h3>
+                        <p class="card-desc">{{ establishment.description }}</p>
+                        <div class="card-contact">
+                            <span class="phone-icon">📞</span>
+                            <span>{{ establishment.phone }}</span>
+                        </div>
+                        <button class="btn-more">En savoir plus</button>
+                    </div>
+                </div>
+            </div>
+
+            <ng-template #noResults>
+                <div class="no-results">
+                    <span class="icon">🔍</span>
+                    <p>Aucun établissement trouvé.</p>
+                </div>
+            </ng-template>
+
+        </div>
+    </section>
+</div>

@@ -1,0 +1,164 @@
+$primary: #2563eb;
+$secondary: #8b5cf6;
+$text: #1f2937;
+$text-light: #6b7280;
+$bg: #ffffff;
+
+:host {
+    display: block;
+}
+
+.how-it-works-section {
+    padding: 6rem 1.5rem;
+    background-color: $bg;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+
+    .title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: $text;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, $primary, $secondary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+        font-size: 1.25rem;
+        color: $text-light;
+    }
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    gap: 2rem;
+
+    @media (max-width: 900px) {
+        flex-direction: column;
+        align-items: center;
+        gap: 4rem;
+    }
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    flex: 1;
+    z-index: 2;
+
+    &:hover {
+        .step-circle {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba($primary, 0.4);
+            background: linear-gradient(135deg, $secondary, $primary);
+
+            .step-number {
+                opacity: 0;
+            }
+
+            .step-icon {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+.step-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary, $secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 10px rgba($primary, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+
+    .step-number {
+        position: absolute;
+        transition: opacity 0.3s ease;
+    }
+
+    .step-icon {
+        position: absolute;
+        font-size: 1.8rem;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.3s ease;
+    }
+}
+
+.step-content {
+    max-width: 250px;
+
+    .step-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $text;
+        margin-bottom: 0.5rem;
+    }
+
+    .step-description {
+        font-size: 0.95rem;
+        color: $text-light;
+        line-height: 1.5;
+    }
+}
+
+.connector-line {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba($primary, 0.3) 0%, rgba($secondary, 0.3) 100%);
+    z-index: 1;
+    transform: translateX(50%);
+
+    @media (max-width: 900px) {
+        display: none;
+        // Switch to vertical line for mobile
+        width: 2px;
+        height: 60px;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+// Special styling for mobile connectors
+@media (max-width: 900px) {
+    .step-item:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 80px;
+        left: 50%;
+        width: 2px;
+        height: 70px; // Distance to next circle
+        background: rgba($primary, 0.2);
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+}

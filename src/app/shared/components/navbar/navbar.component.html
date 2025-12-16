@@ -1,0 +1,88 @@
+<nav class="navbar">
+  <div class="container">
+    <!-- Logo -->
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">EduPlatform</span>
+    </a>
+
+    <!-- Center Navigation -->
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a></li>
+
+      <li class="dropdown-item">
+        <a href="javascript:void(0)" class="dropdown-trigger">
+          Etablissement
+          <span class="arrow">▼</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li><a routerLink="/etablissements/universite">Université</a></li>
+          <li><a routerLink="/etablissements/formation">Centre de formation</a></li>
+          <li><a routerLink="/etablissements/institut">Institut</a></li>
+          <li><a routerLink="/etablissements/ecole">Ecole</a></li>
+        </ul>
+      </li>
+
+      <li><a routerLink="/actualite" routerLinkActive="active">Actualité</a></li>
+
+      <li><a routerLink="/orientation" routerLinkActive="active">Orientation</a></li>
+      <li><a routerLink="/support" routerLinkActive="active">Support</a></li>
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <div class="dropdown-item">
+        <button class="btn-outline dropdown-trigger-btn">
+          Création compte
+          <span class="arrow">▼</span>
+        </button>
+        <ul class="dropdown-menu right-aligned">
+          <li><a routerLink="/register/etablissement">Compte Etablissement</a></li>
+          <li><a routerLink="/register/etudiant">Compte Etudiant</a></li>
+        </ul>
+      </div>
+
+      <a routerLink="/login" class="btn-primary">Connexion</a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Overlay (Optional for better mobile UX) -->
+<div class="mobile-menu" [class.open]="isMobileMenuOpen">
+  <button class="close-btn" (click)="toggleMobileMenu()">×</button>
+  <a routerLink="/" (click)="toggleMobileMenu()">Accueil</a>
+
+  <div class="mobile-dropdown">
+    <span>Etablissement</span>
+    <div class="mobile-dropdown-content">
+      <a routerLink="/etablissements/universite" (click)="toggleMobileMenu()">Université</a>
+      <a routerLink="/etablissements/formation" (click)="toggleMobileMenu()">Centre de formation</a>
+      <a routerLink="/etablissements/institut" (click)="toggleMobileMenu()">Institut</a>
+      <a routerLink="/etablissements/ecole" (click)="toggleMobileMenu()">Ecole</a>
+    </div>
+  </div>
+
+  <a routerLink="/actualite" (click)="toggleMobileMenu()">Actualité</a>
+
+  <a routerLink="/orientation" (click)="toggleMobileMenu()">Orientation</a>
+  <a routerLink="/support" (click)="toggleMobileMenu()">Support</a>
+
+  <div class="mobile-actions">
+    <span class="divider"></span>
+    <div class="mobile-dropdown">
+      <span>Création compte</span>
+      <div class="mobile-dropdown-content">
+        <a routerLink="/register/etablissement" (click)="toggleMobileMenu()">Etablissement</a>
+        <a routerLink="/register/etudiant" (click)="toggleMobileMenu()">Etudiant</a>
+      </div>
+    </div>
+    <a routerLink="/login" class="btn-primary" (click)="toggleMobileMenu()">Connexion</a>
+  </div>
+</div>

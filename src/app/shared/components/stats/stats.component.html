@@ -1,0 +1,13 @@
+<section class="stats-section">
+    <div class="stats-overlay"></div>
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item" *ngFor="let stat of stats">
+                <div class="stat-value">
+                    {{ stat.value | number:'1.0-0' }}<span class="suffix">{{ stat.suffix }}</span>
+                </div>
+                <div class="stat-label">{{ stat.label }}</div>
+            </div>
+        </div>
+    </div>
+</section>

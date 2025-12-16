@@ -1,0 +1,232 @@
+$primary: #2563eb;
+$text: #1f2937;
+$text-light: #6b7280;
+$bg-light: #f3f4f6;
+
+:host {
+    display: block;
+}
+
+.establishment-page {
+    background-color: $bg-light;
+    min-height: 100vh;
+}
+
+// Hero Section
+.hero-small {
+    position: relative;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 3rem;
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(30, 64, 175, 0.8) 0%, rgba(88, 28, 135, 0.7) 100%);
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+        width: 100%;
+        max-width: 800px;
+        padding: 0 1rem;
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+    }
+}
+
+// Search Box
+.search-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 50px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    .search-icon {
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+    }
+
+    .search-input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 1rem;
+        padding: 0.25rem;
+    }
+}
+
+// Content Section
+.content-section {
+    padding-bottom: 5rem;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+}
+
+// Tabs
+.category-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+
+    .tab {
+        padding: 0.5rem 1.2rem;
+        background: white;
+        border-radius: 20px;
+        text-decoration: none;
+        color: $text;
+        font-weight: 500;
+        transition: all 0.2s;
+        border: 1px solid #e5e7eb;
+
+        &:hover {
+            border-color: $primary;
+            color: $primary;
+        }
+
+        &.active {
+            background-color: $primary;
+            color: white;
+            border-color: $primary;
+        }
+    }
+}
+
+// Grid
+.establishments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+// Card
+.establishment-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-image {
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+
+        .category-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: $primary;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+    }
+
+    .card-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: $text;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: $text-light;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex: 1; // Pushes button down
+        }
+
+        .card-contact {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: $text-light;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-more {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid $primary;
+            background: transparent;
+            color: $primary;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:hover {
+                background: $primary;
+                color: white;
+            }
+        }
+    }
+}
+
+.no-results {
+    text-align: center;
+    padding: 3rem;
+    color: $text-light;
+
+    .icon {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+}
