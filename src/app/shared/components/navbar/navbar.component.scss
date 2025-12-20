@@ -23,7 +23,7 @@ $border-radius: 8px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   box-shadow: $shadow;
   padding: 0.75rem 0;
-  
+
   .container {
     max-width: 1280px;
     margin: 0 auto;
@@ -41,7 +41,7 @@ $border-radius: 8px;
   align-items: center;
   gap: 0.75rem;
   text-decoration: none;
-  
+
   .logo-icon {
     font-size: 1.75rem;
   }
@@ -82,10 +82,11 @@ $border-radius: 8px;
       padding: 0.5rem 0;
       position: relative;
 
-      &:hover, &.active {
+      &:hover,
+      &.active {
         color: $primary-color;
       }
-      
+
       &.active::after {
         content: '';
         position: absolute;
@@ -103,20 +104,20 @@ $border-radius: 8px;
 // Dropdowns
 .dropdown-item {
   position: relative;
-  
-  .dropdown-trigger {
-     display: flex;
-     align-items: center;
-     gap: 4px;
-     
-     .arrow {
-       font-size: 0.6rem;
-       transition: transform 0.2s;
-     }
 
-     &:hover .arrow {
-         transform: rotate(180deg);
-     }
+  .dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .arrow {
+      font-size: 0.6rem;
+      transition: transform 0.2s;
+    }
+
+    &:hover .arrow {
+      transform: rotate(180deg);
+    }
   }
 
   .dropdown-menu {
@@ -129,7 +130,7 @@ $border-radius: 8px;
     padding: 0.5rem;
     border-radius: $border-radius;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
     opacity: 0;
     visibility: hidden;
     transition: all 0.2s ease-in-out;
@@ -139,11 +140,11 @@ $border-radius: 8px;
     gap: 0.25rem;
 
     &.right-aligned {
-        left: auto;
-        right: 0;
-        transform: translateY(10px);
+      left: auto;
+      right: 0;
+      transform: translateY(10px);
     }
-    
+
     li a {
       display: block;
       padding: 0.75rem 1rem;
@@ -151,15 +152,17 @@ $border-radius: 8px;
       color: $text-color;
       font-weight: 500;
       white-space: nowrap; // Prevent wrapping
-      
+
       &:hover {
         background-color: rgba($primary-color, 0.05);
         color: $primary-color;
       }
 
       &::after {
-          display: none; // Remove underline for dropdown items
+        display: none; // Remove underline for dropdown items
       }
+
+      text-decoration: none !important; // Enforce no underline
     }
   }
 
@@ -167,9 +170,9 @@ $border-radius: 8px;
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
-    
+
     &.right-aligned {
-        transform: translateY(0);
+      transform: translateY(0);
     }
   }
 }
@@ -207,9 +210,9 @@ $border-radius: 8px;
     color: $primary-color;
     background-color: rgba($primary-color, 0.02);
   }
-  
+
   .arrow {
-       font-size: 0.6rem;
+    font-size: 0.6rem;
   }
 }
 
@@ -240,7 +243,7 @@ $border-radius: 8px;
   background: none;
   border: none;
   cursor: pointer;
-  
+
   @media (min-width: 900px) {
     display: none;
   }
@@ -255,81 +258,81 @@ $border-radius: 8px;
 
 // Mobile Menu Overlay
 .mobile-menu {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 80%;
-    max-width: 300px;
-    height: 100vh;
-    background: $white;
-    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
-    z-index: 1001;
-    padding: 2rem;
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 300px;
+  height: 100vh;
+  background: $white;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: right 0.3s ease-in-out;
+
+  &.open {
+    right: 0;
+  }
+
+  .close-btn {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: $text-color;
+  }
+
+  a {
+    text-decoration: none;
+    color: $text-color;
+    font-weight: 500;
+    font-size: 1.1rem;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  .mobile-dropdown {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    transition: right 0.3s ease-in-out;
-    
-    &.open {
-        right: 0;
+    gap: 0.5rem;
+
+    span {
+      font-weight: 600;
+      color: $light-text;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
-    .close-btn {
-        align-self: flex-end;
-        background: none;
-        border: none;
-        font-size: 2rem;
-        cursor: pointer;
-        color: $text-color;
+    .mobile-dropdown-content {
+      padding-left: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      border-left: 2px solid #e5e7eb;
+
+      a {
+        font-size: 1rem;
+      }
     }
-    
-    a {
-        text-decoration: none;
-        color: $text-color;
-        font-weight: 500;
-        font-size: 1.1rem;
-        
-        &:hover {
-            color: $primary-color;
-        }
+  }
+
+  .mobile-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      width: 100%;
     }
-    
-    .mobile-dropdown {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        
-        span {
-            font-weight: 600;
-            color: $light-text;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        
-        .mobile-dropdown-content {
-            padding-left: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-            border-left: 2px solid #e5e7eb;
-            
-            a {
-                font-size: 1rem;
-            }
-        }
-    }
-    
-    .mobile-actions {
-        margin-top: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        
-        .divider {
-            height: 1px;
-            background: #e5e7eb;
-            width: 100%;
-        }
-    }
+  }
 }

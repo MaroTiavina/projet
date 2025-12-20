@@ -1,0 +1,61 @@
+<div class="login-wrapper">
+    <!-- Blurry Background with Image -->
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Floating Login Card -->
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="card-header">
+                <div class="logo-circle">
+                    🎓
+                </div>
+                <h2>Bon retour !</h2>
+                <p>Connectez-vous pour accéder à votre espace.</p>
+            </div>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <span class="icon">✉️</span>
+                        <input type="email" id="email" formControlName="email" placeholder="votre@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="input-wrapper">
+                        <span class="icon">🔒</span>
+                        <input type="password" id="password" formControlName="password" placeholder="••••••••">
+                    </div>
+                    <div class="forgot-wrapper">
+                        <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+                    </div>
+                </div>
+
+                <div class="error-message" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                </div>
+
+                <button type="submit" class="btn-login" [disabled]="loginForm.invalid || isLoading">
+                    <span *ngIf="!isLoading">Se connecter</span>
+                    <span *ngIf="isLoading" class="spinner"></span>
+                </button>
+
+            </form>
+
+            <div class="card-footer">
+                <p>Pas encore de compte ?</p>
+                <div class="links">
+                    <a routerLink="/register/etudiant">Créer compte Etudiant</a>
+                    <span class="divider">•</span>
+                    <a routerLink="/register/etablissement">Créer compte Etablissement</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

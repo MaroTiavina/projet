@@ -1,0 +1,66 @@
+<div class="dashboard-home">
+
+    <div class="header-section">
+        <h1>Tableau de bord</h1>
+        <p>Aperçu de votre activité.</p>
+    </div>
+
+    <!-- STATS GRID -->
+    <div class="stats-grid" *ngIf="!isLoading; else loadingTpl">
+
+        <div class="stat-card blue">
+            <div class="icon">👥</div>
+            <div class="value">{{ stats?.totalStudents }}</div>
+            <div class="label">Total Étudiants</div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="icon">✅</div>
+            <div class="value">{{ stats?.acceptedApplications }}</div>
+            <div class="label">Admis</div>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="icon">📝</div>
+            <div class="value">{{ stats?.newApplications }}</div>
+            <div class="label">Nouvelles Candidatures</div>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="icon">📚</div>
+            <div class="value">{{ stats?.totalCourses }}</div>
+            <div class="label">Formations</div>
+        </div>
+    </div>
+
+    <ng-template #loadingTpl>
+        <div class="loading">Chargement des données...</div>
+    </ng-template>
+
+    <!-- RECENT ACTIVITY HEADLINE -->
+    <div class="recent-section">
+        <h2>Récents Inscrits</h2>
+        <div class="placeholder-table">
+            <div class="table-header">
+                <span>Nom</span>
+                <span>Formation</span>
+                <span>Date</span>
+                <span>Status</span>
+            </div>
+            <!-- Mock Rows -->
+            <div class="table-row">
+                <span>Ranaivo Paul</span>
+                <span>Licence en Droit</span>
+                <span>Today</span>
+                <span class="badge pending">En attente</span>
+            </div>
+            <div class="table-row">
+                <span>Soa Marie</span>
+                <span>Master Marketing</span>
+                <span>Yesterday</span>
+                <span class="badge approved">Admis</span>
+            </div>
+        </div>
+    </div>
+
+</div>

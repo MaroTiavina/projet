@@ -48,7 +48,7 @@
                             <span class="phone-icon">📞</span>
                             <span>{{ establishment.phone }}</span>
                         </div>
-                        <button class="btn-more">En savoir plus</button>
+                        <button class="btn-more" [routerLink]="['/etablissements', establishment.id]">En savoir plus</button>
                     </div>
                 </div>
             </div>

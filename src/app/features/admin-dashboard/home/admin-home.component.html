@@ -1,0 +1,90 @@
+<div class="dashboard-home">
+
+    <div class="header-section">
+        <h1>Tableau de bord Administrateur</h1>
+        <p>Gestion complète de la plateforme d'inscription.</p>
+    </div>
+
+    <!-- STATS GRID -->
+    <div class="stats-grid">
+
+        <div class="stat-card blue">
+            <div class="icon">👥</div>
+            <div class="value">{{ stats.totalUsers | number }}</div>
+            <div class="label">Total Utilisateurs</div>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="icon">🏫</div>
+            <div class="value">{{ stats.totalEstablishments }}</div>
+            <div class="label">Établissements</div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="icon">📝</div>
+            <div class="value">{{ stats.totalRegistrations | number }}</div>
+            <div class="label">Inscriptions Total</div>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="icon">⏳</div>
+            <div class="value">{{ stats.activeApplications }}</div>
+            <div class="label">Candidatures Actives</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- PENDING ACTIONS -->
+        <div class="pending-section">
+            <h2>Actions en Attente</h2>
+            <div class="pending-list">
+                <div class="pending-item" *ngFor="let action of pendingActions" [ngClass]="action.type">
+                    <div class="pending-badge">{{ action.count }}</div>
+                    <div class="pending-title">{{ action.title }}</div>
+                    <button class="action-btn">Gérer →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="activity-section">
+            <h2>Activité Récente</h2>
+            <div class="activity-list">
+                <div class="activity-item" *ngFor="let activity of recentActivities" [ngClass]="activity.type">
+                    <div class="activity-icon">
+                        <span *ngIf="activity.type === 'success'">✅</span>
+                        <span *ngIf="activity.type === 'info'">ℹ️</span>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">{{ activity.title }}</div>
+                        <div class="activity-date">{{ activity.date }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <h2>Raccourcis</h2>
+        <div class="actions-grid">
+            <button class="action-btn red">
+                <span class="icon">➕</span>
+                <span>Ajouter Établissement</span>
+            </button>
+            <button class="action-btn red">
+                <span class="icon">👤</span>
+                <span>Créer Utilisateur</span>
+            </button>
+            <button class="action-btn red">
+                <span class="icon">📊</span>
+                <span>Générer Rapport</span>
+            </button>
+            <button class="action-btn red">
+                <span class="icon">⚙️</span>
+                <span>Configuration Système</span>
+            </button>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,348 @@
+<div class="establishment-detail" *ngIf="!isLoading && establishment">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-header">
+                <img *ngIf="establishment.logo" [src]="establishment.logo" [alt]="establishment.name" class="logo"
+                    loading="lazy">
+                <div class="title-group">
+                    <h1 class="establishment-name">{{ establishment.name }}</h1>
+                    <div class="meta-info">
+                        <span class="type-badge" [ngClass]="establishment.type.toLowerCase()">{{ establishment.type
+                            }}</span>
+                        <span class="levels">{{ establishment.levels.join(' • ') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="location-info">
+                <span class="icon">📍</span>
+                <span>{{ establishment.location.city }}, {{ establishment.location.region }}</span>
+            </div>
+
+            <div class="badges">
+                <span class="badge verified" *ngIf="establishment.badges.verified">
+                    <span class="icon">✓</span> Établissement Vérifié
+                </span>
+                <span class="badge registration" [ngClass]="establishment.badges.registrationOpen ? 'open' : 'closed'">
+                    <span class="icon">{{ establishment.badges.registrationOpen ? '🟢' : '🔴' }}</span>
+                    {{ establishment.badges.registrationOpen ? 'Inscriptions Ouvertes' : 'Inscriptions Fermées' }}
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK NAVIGATION -->
+    <nav class="quick-nav">
+        <button (click)="scrollToSection('about')">À propos</button>
+        <button (click)="scrollToSection('programs')">Formations</button>
+        <button (click)="scrollToSection('admission')">Admission</button>
+        <button (click)="scrollToSection('gallery')">Galerie</button>
+        <button (click)="scrollToSection('faq')">FAQ</button>
+        <button (click)="scrollToSection('contact')">Contact</button>
+    </nav>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="content-section about-section">
+        <div class="container">
+            <h2 class="section-title">Présentation</h2>
+
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <div class="card-icon">📖</div>
+                    <h3>Description</h3>
+                    <p>{{ establishment.fullDescription }}</p>
+                </div>
+
+                <div class="about-card fade-in">
+                    <div class="card-icon">📜</div>
+                    <h3>Histoire</h3>
+                    <p>{{ establishment.history }}</p>
+                </div>
+
+                <div class="about-card fade-in">
+                    <div class="card-icon">🎯</div>
+                    <h3>Mission</h3>
+                    <p>{{ establishment.mission }}</p>
+                </div>
+
+                <div class="about-card fade-in">
+                    <div class="card-icon">🔭</div>
+                    <h3>Vision</h3>
+                    <p>{{ establishment.vision }}</p>
+                </div>
+            </div>
+
+            <div class="values-section fade-in">
+                <h3>Nos Valeurs</h3>
+                <div class="values-grid">
+                    <div class="value-chip" *ngFor="let value of establishment.values">{{ value }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMINISTRATIVE INFO -->
+    <section class="content-section admin-section">
+        <div class="container">
+            <h2 class="section-title">Informations Administratives</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Autorité de Tutelle</span>
+                    <span class="value">{{ establishment.authority }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Année de Création</span>
+                    <span class="value">{{ establishment.foundedYear }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Statut Juridique</span>
+                    <span class="value">{{ establishment.legalStatus }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Type d'Enseignement</span>
+                    <span class="value">{{ establishment.teachingType.join(', ') }}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS SECTION -->
+    <section id="programs" class="content-section programs-section">
+        <div class="container">
+            <h2 class="section-title">Formations Proposées</h2>
+
+            <div class="programs-grid">
+                <div class="program-card" *ngFor="let program of establishment.programs">
+                    <div class="program-header">
+                        <h3>{{ program.name }}</h3>
+                        <span class="level-badge">{{ program.level }}</span>
+                    </div>
+                    <div class="program-details">
+                        <div class="detail-item">
+                            <span class="icon">⏱️</span>
+                            <span>{{ program.duration }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="icon">🎓</span>
+                            <span>{{ program.diploma }}</span>
+                        </div>
+                    </div>
+                    <p *ngIf="program.description" class="program-desc">{{ program.description }}</p>
+
+                    <div class="program-actions">
+                        <button class="btn-secondary">Voir détails</button>
+                        <button class="btn-primary" *ngIf="program.requiresLogin" routerLink="/login">
+                            Se connecter pour s'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSION SECTION -->
+    <section id="admission" class="content-section admission-section">
+        <div class="container">
+            <h2 class="section-title">Conditions d'Admission</h2>
+
+            <div class="admission-grid">
+                <div class="admission-card">
+                    <h3>📋 Niveau Requis</h3>
+                    <p class="highlight">{{ establishment.admissionRequirements.minimumLevel }}</p>
+                </div>
+
+                <div class="admission-card">
+                    <h3>✅ Critères Principaux</h3>
+                    <ul>
+                        <li *ngFor="let criterion of establishment.admissionRequirements.criteria">{{ criterion }}</li>
+                    </ul>
+                </div>
+
+                <div class="admission-card full-width">
+                    <h3>📄 Documents Requis</h3>
+                    <div class="documents-grid">
+                        <div class="document-chip"
+                            *ngFor="let doc of establishment.admissionRequirements.requiredDocuments">
+                            {{ doc }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admission-card full-width">
+                    <h3>📅 Dates Importantes</h3>
+                    <div class="dates-list">
+                        <div class="date-item" *ngFor="let date of establishment.admissionRequirements.importantDates">
+                            <span class="date-label">{{ date.label }}</span>
+                            <span class="date-value">{{ date.date }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENROLLMENT PROCESS -->
+    <section class="content-section process-section">
+        <div class="container">
+            <h2 class="section-title">Procédure d'Inscription</h2>
+            <div class="steps-container">
+                <div class="step-item" *ngFor="let step of establishment.enrollmentSteps; let i = index">
+                    <div class="step-number">{{ i + 1 }}</div>
+                    <div class="step-content">{{ step }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMIC CALENDAR -->
+    <section class="content-section calendar-section">
+        <div class="container">
+            <h2 class="section-title">Calendrier Académique</h2>
+            <div class="calendar-grid">
+                <div class="calendar-item">
+                    <div class="calendar-icon">📆</div>
+                    <div class="calendar-label">Période d'Inscription</div>
+                    <div class="calendar-value">{{ establishment.academicCalendar.registrationPeriod }}</div>
+                </div>
+                <div class="calendar-item">
+                    <div class="calendar-icon">⏰</div>
+                    <div class="calendar-label">Date Limite</div>
+                    <div class="calendar-value">{{ establishment.academicCalendar.deadline }}</div>
+                </div>
+                <div class="calendar-item">
+                    <div class="calendar-icon">🚀</div>
+                    <div class="calendar-label">Date de Rentrée</div>
+                    <div class="calendar-value">{{ establishment.academicCalendar.startDate }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="content-section gallery-section">
+        <div class="container">
+            <h2 class="section-title">Galerie</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" *ngFor="let item of establishment.gallery">
+                    <img [src]="item.url" [alt]="item.caption" loading="lazy">
+                    <div class="gallery-caption">{{ item.caption }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHTS SECTION -->
+    <section class="content-section highlights-section">
+        <div class="container">
+            <h2 class="section-title">Points Forts</h2>
+            <div class="highlights-grid">
+                <div class="highlight-card" *ngFor="let highlight of establishment.highlights">
+                    <span class="highlight-icon">⭐</span>
+                    <span class="highlight-text">{{ highlight }}</span>
+                </div>
+            </div>
+
+            <div class="stats-row" *ngIf="establishment.stats">
+                <div class="stat-item">
+                    <div class="stat-value">{{ establishment.stats.successRate }}%</div>
+                    <div class="stat-label">Taux de Réussite</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ establishment.stats.studentsCount | number }}</div>
+                    <div class="stat-label">Étudiants</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ establishment.stats.teachersCount }}+</div>
+                    <div class="stat-label">Enseignants</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="content-section faq-section">
+        <div class="container">
+            <h2 class="section-title">Questions Fréquentes</h2>
+            <div class="faq-list">
+                <div class="faq-item" *ngFor="let item of establishment.faq">
+                    <div class="faq-question">{{ item.question }}</div>
+                    <div class="faq-answer">{{ item.answer }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & LOCATION SECTION -->
+    <section id="contact" class="content-section contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact & Localisation</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Coordonnées</h3>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>{{ establishment.location.address }}</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <a [href]="'mailto:' + establishment.email">{{ establishment.email }}</a>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <a [href]="'tel:' + establishment.phone">{{ establishment.phone }}</a>
+                        </div>
+                        <div class="contact-item" *ngIf="establishment.website">
+                            <span class="contact-icon">🌐</span>
+                            <a [href]="establishment.website" target="_blank">{{ establishment.website }}</a>
+                        </div>
+                    </div>
+
+                    <div class="social-media" *ngIf="establishment.socialMedia">
+                        <h4>Suivez-nous</h4>
+                        <div class="social-links">
+                            <a [href]="establishment.socialMedia.facebook" target="_blank" class="social-link facebook"
+                                *ngIf="establishment.socialMedia.facebook">
+                                Facebook
+                            </a>
+                            <a [href]="establishment.socialMedia.linkedin" target="_blank" class="social-link linkedin"
+                                *ngIf="establishment.socialMedia.linkedin">
+                                LinkedIn
+                            </a>
+                            <a [href]="establishment.socialMedia.twitter" target="_blank" class="social-link twitter"
+                                *ngIf="establishment.socialMedia.twitter">
+                                Twitter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <app-map-link *ngIf="establishment.location.coordinates"
+                    [latitude]="establishment.location.coordinates.lat"
+                    [longitude]="establishment.location.coordinates.lng" [establishmentName]="establishment.name"
+                    [address]="establishment.location.address">
+                </app-map-link>
+
+                <div *ngIf="!establishment.location.coordinates" class="map-placeholder">
+                    <p>Coordonnées GPS non disponibles</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BACK TO LIST -->
+    <div class="back-action">
+        <button class="btn-back" routerLink="/etablissements">
+            ← Retour à la liste des établissements
+        </button>
+    </div>
+
+</div>
+
+<!-- LOADING STATE -->
+<div class="loading-container" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Chargement des informations...</p>
+</div>

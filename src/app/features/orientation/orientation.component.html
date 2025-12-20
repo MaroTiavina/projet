@@ -1,0 +1,139 @@
+<div class="orientation-page">
+
+    <!-- Step 0: Hero / Intro -->
+    <section class="hero-orientation" *ngIf="currentStep === 'intro'">
+        <div class="overlay"></div>
+        <div class="container content">
+            <div class="badge-new">Nouveau</div>
+            <h1 class="title">Trouvez l’établissement et la formation qui vous correspondent</h1>
+            <p class="subtitle">Un accompagnement personnalisé en 3 minutes pour faire le bon choix selon votre profil
+                et vos objectifs.</p>
+
+            <div class="illustration-placeholder">
+                <!-- SVG or Image -->
+                <span class="icon">🧭</span>
+            </div>
+
+            <button class="btn-start" (click)="startQuestionnaire()">
+                Lancer mon orientation
+            </button>
+
+            <div class="stats-row">
+                <div class="stat">
+                    <strong>+5000</strong>
+                    <span>Etudiants orientés</span>
+                </div>
+                <div class="stat">
+                    <strong>95%</strong>
+                    <span>Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 1: Questionnaire Form -->
+    <section class="questionnaire-section" *ngIf="currentStep === 'form'">
+        <div class="container">
+            <div class="form-card">
+                <div class="progress-bar">
+                    <div class="fill" [style.width.%]="(formStep / 3) * 100"></div>
+                </div>
+
+                <div class="step-content" *ngIf="formStep === 1">
+                    <h2>Votre profil actuel</h2>
+                    <p class="question">Quel est votre niveau d'études ?</p>
+                    <div class="options-grid">
+                        <div class="option-btn" *ngFor="let lvl of levels" [class.active]="formData.level === lvl"
+                            (click)="formData.level = lvl">
+                            {{ lvl }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content" *ngIf="formStep === 2">
+                    <h2>Vos centres d'intérêt</h2>
+                    <p class="question">Sélectionnez jusqu'à 3 domaines qui vous passionnent :</p>
+                    <div class="options-grid">
+                        <div class="option-btn" *ngFor="let interest of interestOptions"
+                            [class.active]="formData.interests.includes(interest)" (click)="toggleInterest(interest)">
+                            {{ interest }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content" *ngIf="formStep === 3">
+                    <h2>Vos objectifs</h2>
+                    <p class="question">Quel est votre projet principal ?</p>
+                    <div class="options-grid">
+                        <div class="option-btn" *ngFor="let goal of goals" [class.active]="formData.goal === goal"
+                            (click)="formData.goal = goal">
+                            {{ goal }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-secondary" (click)="prevFormStep()" [disabled]="formStep === 1">Retour</button>
+                    <button class="btn-primary" (click)="nextFormStep()"
+                        [disabled]="!formData.level && formStep === 1 || formData.interests.length === 0 && formStep === 2 || !formData.goal && formStep === 3">
+                        {{ formStep === 3 ? 'Voir mes résultats' : 'Suivant' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 2: Loading -->
+    <section class="loading-section" *ngIf="currentStep === 'loading'">
+        <div class="loader"></div>
+        <p>Analyse de votre profil en cours...</p>
+    </section>
+
+    <!-- Step 3: Results -->
+    <section class="results-section" *ngIf="currentStep === 'results'">
+        <div class="container">
+            <div class="results-header">
+                <h1>Résultats de votre orientation</h1>
+                <p>Basé sur votre profil {{ formData.level }} passionné par {{ formData.interests.join(', ') }}</p>
+                <button class="btn-restart" (click)="restart()">Recommencer</button>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card" *ngFor="let res of results">
+                    <div class="match-score">
+                        <div class="circle"
+                            [style.background]="'conic-gradient(#22c55e ' + res.matchScore + '%, #e5e7eb 0)'">
+                            <span>{{ res.matchScore }}%</span>
+                        </div>
+                        <span class="label">Compatibilité</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="category-badge">{{ res.category }}</span>
+                        <h3>{{ res.establishmentName }}</h3>
+                        <p class="reason">💡 {{ res.reason }}</p>
+                        <div class="actions">
+                            <button class="btn-view">Voir la fiche</button>
+                            <button class="btn-compare">Comparer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guides-section">
+                <h2>Guides & Conseils recommandés</h2>
+                <div class="guides-grid">
+                    <div class="guide-card" *ngFor="let guide of guides">
+                        <div class="guide-img" [style.background-image]="'url(' + guide.imageUrl + ')'"></div>
+                        <div class="guide-body">
+                            <span class="type-badge">{{ guide.type }}</span>
+                            <h4>{{ guide.title }}</h4>
+                            <p>{{ guide.summary }}</p>
+                            <a href="#" class="read-link">Consulter</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>

@@ -1,0 +1,197 @@
+<div class="enrollment-application" *ngIf="establishment">
+
+    <!-- Header -->
+    <div class="app-header">
+        <button class="btn-back" (click)="goBack()">
+            <span class="icon">←</span> Retour
+        </button>
+        <div class="header-content">
+            <h1 class="title">Formulaire d'Inscription</h1>
+            <p class="establishment-name">{{ establishment.name }}</p>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-banner" *ngIf="submitSuccess">
+        <span class="icon">✅</span>
+        <div class="message">
+            <strong>Candidature soumise avec succès !</strong>
+            <p>Vous allez être redirigé...</p>
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-banner" *ngIf="submitError">
+        <span class="icon">⚠️</span>
+        <div class="message">
+            <strong>Erreur lors de la soumission</strong>
+            <p>Veuillez réessayer plus tard.</p>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="form-container" *ngIf="!submitSuccess">
+        <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()">
+
+            <!-- Personal Information Section -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="icon">📝</span>
+                    <h2>Informations Personnelles</h2>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">Prénom <span class="required">*</span></label>
+                        <input type="text" id="firstName" formControlName="firstName" class="form-control"
+                            [class.invalid]="applicationForm.get('firstName')?.invalid && applicationForm.get('firstName')?.touched">
+                        <div class="error-message"
+                            *ngIf="applicationForm.get('firstName')?.invalid && applicationForm.get('firstName')?.touched">
+                            Veuillez entrer votre prénom (minimum 2 caractères)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Nom <span class="required">*</span></label>
+                        <input type="text" id="lastName" formControlName="lastName" class="form-control"
+                            [class.invalid]="applicationForm.get('lastName')?.invalid && applicationForm.get('lastName')?.touched">
+                        <div class="error-message"
+                            *ngIf="applicationForm.get('lastName')?.invalid && applicationForm.get('lastName')?.touched">
+                            Veuillez entrer votre nom (minimum 2 caractères)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" formControlName="email" class="form-control"
+                            [class.invalid]="applicationForm.get('email')?.invalid && applicationForm.get('email')?.touched">
+                        <div class="error-message"
+                            *ngIf="applicationForm.get('email')?.invalid && applicationForm.get('email')?.touched">
+                            Veuillez entrer une adresse email valide
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone <span class="required">*</span></label>
+                        <input type="tel" id="phone" formControlName="phone" class="form-control"
+                            placeholder="+261 XX XX XXX XX"
+                            [class.invalid]="applicationForm.get('phone')?.invalid && applicationForm.get('phone')?.touched">
+                        <div class="error-message"
+                            *ngIf="applicationForm.get('phone')?.invalid && applicationForm.get('phone')?.touched">
+                            Veuillez entrer un numéro de téléphone valide
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Adresse <span class="required">*</span></label>
+                        <textarea id="address" formControlName="address" class="form-control" rows="3"
+                            [class.invalid]="applicationForm.get('address')?.invalid && applicationForm.get('address')?.touched"></textarea>
+                        <div class="error-message"
+                            *ngIf="applicationForm.get('address')?.invalid && applicationForm.get('address')?.touched">
+                            Veuillez entrer votre adresse complète (minimum 10 caractères)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documents Section -->
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="icon">📄</span>
+                    <h2>Documents Requis</h2>
+                    <span class="document-counter">{{ getUploadedCount() }}/{{ getTotalDocuments() }} uploadés</span>
+                </div>
+
+                <div class="documents-list">
+                    <div class="document-item" *ngFor="let doc of documents; let i = index">
+                        <div class="document-header">
+                            <span class="doc-icon">{{ getDocumentIcon(doc.name) }}</span>
+                            <span class="doc-name">{{ doc.name }}</span>
+                            <span class="required">*</span>
+                        </div>
+
+                        <div class="document-upload">
+                            <input type="file" [id]="'file-' + i" (change)="onFileSelected($event, i)"
+                                accept=".pdf,.jpg,.jpeg,.png" class="file-input" #fileInput>
+
+                            <label [for]="'file-' + i" class="file-label" *ngIf="!doc.uploaded">
+                                <span class="icon">📎</span>
+                                Choisir un fichier
+                            </label>
+
+                            <div class="file-info" *ngIf="doc.uploaded && doc.file">
+                                <div class="file-details">
+                                    <span class="file-icon">✓</span>
+                                    <div class="file-meta">
+                                        <span class="file-name">{{ doc.file.name }}</span>
+                                        <span class="file-size">{{ formatFileSize(doc.file.size) }}</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-remove" (click)="removeDocument(i)">
+                                    <span class="icon">🗑️</span>
+                                </button>
+                            </div>
+
+                            <div class="file-error" *ngIf="doc.error">
+                                <span class="icon">⚠️</span>
+                                {{ doc.error }}
+                            </div>
+                        </div>
+
+                        <div class="document-hint">
+                            Formats acceptés: PDF, JPEG, PNG • Taille max: 5 MB
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="form-section summary-section">
+                <div class="summary-content">
+                    <div class="summary-item">
+                        <span class="label">Informations personnelles</span>
+                        <span class="status" [class.complete]="applicationForm.valid">
+                            {{ applicationForm.valid ? '✓ Complété' : '⚠ Incomplet' }}
+                        </span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Documents uploadés</span>
+                        <span class="status" [class.complete]="getUploadedCount() === getTotalDocuments()">
+                            {{ getUploadedCount() }}/{{ getTotalDocuments() }}
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" (click)="goBack()" [disabled]="isSubmitting">
+                    Annuler
+                </button>
+
+                <button type="submit" class="btn-primary" [disabled]="!isFormValid() || isSubmitting">
+                    <span class="icon" *ngIf="!isSubmitting">📨</span>
+                    <span class="icon spinner" *ngIf="isSubmitting">⏳</span>
+                    {{ isSubmitting ? 'Envoi en cours...' : 'Soumettre ma candidature' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Information Banner -->
+    <div class="info-banner">
+        <span class="icon">ℹ️</span>
+        <div class="info-content">
+            <strong>Information importante</strong>
+            <p>Assurez-vous que tous les documents sont lisibles et au bon format. Vous recevrez une confirmation par
+                email après la soumission.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="!establishment">
+    <div class="loading-spinner"></div>
+    <p>Chargement du formulaire...</p>
+</div>

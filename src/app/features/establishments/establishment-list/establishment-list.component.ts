@@ -24,8 +24,14 @@ export class EstablishmentListComponent implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.route.paramMap.subscribe(params => {
-            this.currentCategory = params.get('category');
+        // Get category from URL path (e.g., /etablissements/universite -> 'universite')
+        this.route.url.subscribe(segments => {
+            if (segments.length > 1) {
+                this.currentCategory = segments[1].path;
+            } else {
+                this.currentCategory = null;
+            }
+            console.log('Category from route URL:', this.currentCategory);
             this.loadEstablishments();
         });
     }
@@ -33,6 +39,7 @@ export class EstablishmentListComponent implements OnInit {
     loadEstablishments() {
         this.establishmentService.getEstablishments().subscribe(data => {
             this.establishments = data;
+            console.log('Loaded establishments:', data.length);
             this.filterEstablishments();
         });
     }
@@ -40,19 +47,30 @@ export class EstablishmentListComponent implements OnInit {
     filterEstablishments() {
         let temp = this.establishments;
 
+        console.log('Filtering - currentCategory:', this.currentCategory);
+        console.log('Filtering - total establishments:', temp.length);
+
         // Filter by category if present
         if (this.currentCategory) {
             // Handle simplified route params (e.g., 'universite' -> 'Université')
-            // Minimal mapping for demo purposes
-            const categoryMap: any = {
+            const categoryMap: { [key: string]: string } = {
                 'universite': 'Université',
                 'institut': 'Institut',
                 'formation': 'Centre de formation',
                 'ecole': 'Ecole'
             };
-            const mappedCategory = categoryMap[this.currentCategory.toLowerCase()] || this.currentCategory;
 
-            temp = temp.filter(e => e.category.toLowerCase().includes(mappedCategory.toLowerCase()));
+            const mappedCategory = categoryMap[this.currentCategory.toLowerCase()];
+            console.log('Mapped category:', mappedCategory);
+
+            if (mappedCategory) {
+                temp = temp.filter(e => e.category === mappedCategory);
+                console.log('After category filter:', temp.length);
+            } else if (this.currentCategory) {
+                // If no mapping, try direct match (with null check)
+                temp = temp.filter(e => e.category.toLowerCase() === this.currentCategory!.toLowerCase());
+                console.log('After direct match filter:', temp.length);
+            }
         }
 
         // Filter by search term
@@ -62,9 +80,11 @@ export class EstablishmentListComponent implements OnInit {
                 e.name.toLowerCase().includes(lowerTerm) ||
                 e.description.toLowerCase().includes(lowerTerm)
             );
+            console.log('After search filter:', temp.length);
         }
 
         this.filteredEstablishments = temp;
+        console.log('Final filtered count:', this.filteredEstablishments.length);
     }
 
     onSearch() {

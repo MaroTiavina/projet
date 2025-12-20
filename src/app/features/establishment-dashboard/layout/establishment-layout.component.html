@@ -1,0 +1,60 @@
+<div class="dashboard-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" [class.closed]="!isSidebarOpen">
+        <div class="logo-area">
+            <span class="icon">🎓</span>
+            <span class="text" *ngIf="isSidebarOpen">Espace Pro</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a routerLink="/establishment-dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                class="nav-item">
+                <span class="icon">📊</span>
+                <span class="text" *ngIf="isSidebarOpen">Tableau de bord</span>
+            </a>
+            <a routerLink="/establishment-dashboard/applications" routerLinkActive="active" class="nav-item">
+                <span class="icon">📝</span>
+                <span class="text" *ngIf="isSidebarOpen">Candidatures</span>
+            </a>
+            <a routerLink="/establishment-dashboard/students" routerLinkActive="active" class="nav-item">
+                <span class="icon">👥</span>
+                <span class="text" *ngIf="isSidebarOpen">Mes Étudiants</span>
+            </a>
+            <a routerLink="/establishment-dashboard/courses" routerLinkActive="active" class="nav-item">
+                <span class="icon">📚</span>
+                <span class="text" *ngIf="isSidebarOpen">Formations</span>
+            </a>
+            <a routerLink="/establishment-dashboard/settings" routerLinkActive="active" class="nav-item">
+                <span class="icon">⚙️</span>
+                <span class="text" *ngIf="isSidebarOpen">Paramètres</span>
+            </a>
+        </nav>
+
+        <div class="user-profile">
+            <div class="avatar">{{ currentUser?.name?.charAt(0) }}</div>
+            <div class="info" *ngIf="isSidebarOpen">
+                <div class="name">{{ currentUser?.name }}</div>
+                <div class="role">Administrateur</div>
+            </div>
+        </div>
+
+        <button class="logout-btn" (click)="logout()">
+            <span class="icon">🚪</span>
+            <span class="text" *ngIf="isSidebarOpen">Déconnexion</span>
+        </button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+            <div class="breadcrumb">Espace Etablissement / Vue d'ensemble</div>
+        </header>
+
+        <div class="content-container">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+
+</div>

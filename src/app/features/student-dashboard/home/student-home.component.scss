@@ -1,0 +1,90 @@
+@use '../../establishment-dashboard/home/dashboard-home.component.scss' as *;
+
+// Student-specific overrides
+$primary-green: #10b981;
+
+.stats-grid .stat-card.green {
+    border-bottom-color: $primary-green;
+
+    .icon {
+        background: #ecfdf5;
+        color: $primary-green;
+    }
+}
+
+.activity-list {
+    .activity-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
+        border-bottom: 1px solid #f1f5f9;
+        align-items: center;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+
+            .activity-title {
+                font-weight: 600;
+                color: #1e293b;
+                margin-bottom: 0.25rem;
+            }
+
+            .activity-date {
+                font-size: 0.85rem;
+                color: #64748b;
+            }
+        }
+    }
+}
+
+.quick-actions {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+
+    h2 {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+        color: #1e293b;
+    }
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.95rem;
+
+        &:hover {
+            background: $primary-green;
+            color: white;
+            border-color: $primary-green;
+        }
+
+        .icon {
+            font-size: 1.2rem;
+        }
+    }
+}

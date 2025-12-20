@@ -54,7 +54,8 @@ $bg-light: #f9fafb;
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem; // Increased gap to prevent overlap
     max-width: 900px; // Optional: Limit width to keep cards from being too wide
     margin: 0 auto; // Center the grid
 
@@ -67,9 +68,9 @@ $bg-light: #f9fafb;
     background: white;
     padding: 2rem;
     border-radius: 16px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     transition: all 0.3s ease;
-    border: 1px solid rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.1); // Darker border for visibility
     display: flex;
     flex-direction: column;
     align-items: flex-start;

@@ -1,0 +1,58 @@
+<div class="map-container">
+    <!-- Map Preview with Static Image -->
+    <div class="map-preview">
+        <iframe [src]="getMapEmbedUrl()" class="map-iframe" frameborder="0" scrolling="no" marginheight="0"
+            marginwidth="0">
+        </iframe>
+
+        <div class="map-overlay">
+            <div class="location-badge">
+                <span class="icon">📍</span>
+                <span class="name">{{ establishmentName }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Actions -->
+    <div class="map-actions">
+        <button class="btn-action btn-primary" (click)="openDirections()">
+            <span class="icon">🧭</span>
+            <div class="btn-content">
+                <span class="btn-title">Obtenir l'itinéraire</span>
+                <span class="btn-subtitle">Depuis votre position</span>
+            </div>
+        </button>
+
+        <button class="btn-action btn-secondary" (click)="openMap()">
+            <span class="icon">🗺️</span>
+            <div class="btn-content">
+                <span class="btn-title">Voir sur la carte</span>
+                <span class="btn-subtitle">Google Maps</span>
+            </div>
+        </button>
+
+        <button class="btn-action btn-secondary" (click)="openStreetView()">
+            <span class="icon">📸</span>
+            <div class="btn-content">
+                <span class="btn-title">Street View</span>
+                <span class="btn-subtitle">Vue à 360°</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Address Information -->
+    <div class="address-info">
+        <span class="icon">📌</span>
+        <div class="address-text">
+            <strong>Adresse</strong>
+            <p>{{ address }}</p>
+        </div>
+    </div>
+
+    <!-- Info Banner -->
+    <div class="info-banner">
+        <span class="icon">ℹ️</span>
+        <p>Cliquez sur "Obtenir l'itinéraire" pour naviguer depuis votre position actuelle vers {{ establishmentName }}.
+        </p>
+    </div>
+</div>
