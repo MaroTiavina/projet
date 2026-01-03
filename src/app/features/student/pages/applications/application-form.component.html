@@ -1,0 +1,250 @@
+<div class="application-form-page">
+    <div class="container">
+        <!-- Header -->
+        <div class="form-header">
+            <h1>Candidature : {{ establishment?.name }}</h1>
+            <p class="subtitle">Complétez le formulaire ci-dessous pour soumettre votre candidature</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+                <div class="step-number">1</div>
+                <span>Personnel</span>
+            </div>
+            <div class="step-line" [class.completed]="currentStep > 1"></div>
+            <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+                <div class="step-number">2</div>
+                <span>Académique</span>
+            </div>
+            <div class="step-line" [class.completed]="currentStep > 2"></div>
+            <div class="step" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3">
+                <div class="step-number">3</div>
+                <span>Formation</span>
+            </div>
+            <div class="step-line" [class.completed]="currentStep > 3"></div>
+            <div class="step" [class.active]="currentStep >= 4" [class.completed]="currentStep > 4">
+                <div class="step-number">4</div>
+                <span>Documents</span>
+            </div>
+            <div class="step-line" [class.completed]="currentStep > 4"></div>
+            <div class="step" [class.active]="currentStep >= 5">
+                <div class="step-number">5</div>
+                <span>Récapitulatif</span>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <h2 class="step-title">{{ getStepTitle() }}</h2>
+
+            <!-- Step 1: Personal Information -->
+            <div *ngIf="currentStep === 1" class="form-step">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Prénom *</label>
+                        <input type="text" [(ngModel)]="formData.firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom *</label>
+                        <input type="text" [(ngModel)]="formData.lastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date de naissance *</label>
+                        <input type="date" [(ngModel)]="formData.dateOfBirth" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Lieu de naissance *</label>
+                        <input type="text" [(ngModel)]="formData.placeOfBirth" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nationalité *</label>
+                        <input type="text" [(ngModel)]="formData.nationality" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone *</label>
+                        <input type="tel" [(ngModel)]="formData.phone" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Email *</label>
+                        <input type="email" [(ngModel)]="formData.email" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Adresse *</label>
+                        <input type="text" [(ngModel)]="formData.address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville *</label>
+                        <input type="text" [(ngModel)]="formData.city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Code Postal</label>
+                        <input type="text" [(ngModel)]="formData.postalCode">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Academic Information -->
+            <div *ngIf="currentStep === 2" class="form-step">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Dernier diplôme obtenu *</label>
+                        <input type="text" [(ngModel)]="formData.lastDiploma" placeholder="Ex: Baccalauréat Série D"
+                            required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Établissement d'origine *</label>
+                        <input type="text" [(ngModel)]="formData.lastSchool" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Année d'obtention *</label>
+                        <input type="number" [(ngModel)]="formData.graduationYear" min="1990" [max]="2030" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Moyenne générale *</label>
+                        <input type="number" [(ngModel)]="formData.averageGrade" min="0" max="20" step="0.01" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Program Selection -->
+            <div *ngIf="currentStep === 3" class="form-step">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Programme souhaité *</label>
+                        <select [(ngModel)]="formData.desiredProgram" required>
+                            <option value="">Sélectionner un programme</option>
+                            <option *ngFor="let program of establishment?.programs" [value]="program.name">
+                                {{ program.name }}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Niveau *</label>
+                        <select [(ngModel)]="formData.desiredLevel" required>
+                            <option value="Licence">Licence</option>
+                            <option value="Master">Master</option>
+                            <option value="Doctorat">Doctorat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Session de démarrage *</label>
+                        <select [(ngModel)]="formData.startSession" required>
+                            <option value="Sept 2024">Septembre 2024</option>
+                            <option value="Jan 2025">Janvier 2025</option>
+                            <option value="Sept 2025">Septembre 2025</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Lettre de motivation *</label>
+                        <textarea [(ngModel)]="formData.motivation" rows="6"
+                            placeholder="Expliquez vos motivations pour cette formation..." required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Besoins spécifiques (optionnel)</label>
+                        <textarea [(ngModel)]="formData.specialNeeds" rows="3"
+                            placeholder="Mentionnez tout besoin particulier (handicap, allergies, etc.)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Documents -->
+            <div *ngIf="currentStep === 4" class="form-step">
+                <p class="info-text">
+                    <i class="material-icons">info</i>
+                    Veuillez télécharger les documents requis. Formats acceptés : PDF, JPG, PNG (max 5MB)
+                </p>
+
+                <div class="documents-grid">
+                    <div class="document-upload" *ngFor="let docType of getDocumentTypes().slice(0, 6)">
+                        <div class="upload-box" [class.has-file]="uploadedFiles[docType]">
+                            <input type="file" [id]="docType" (change)="onFileSelected($event, docType)"
+                                accept=".pdf,.jpg,.jpeg,.png" hidden>
+                            <label [for]="docType">
+                                <i class="material-icons">{{ uploadedFiles[docType] ? 'check_circle' : 'cloud_upload'
+                                    }}</i>
+                                <span class="doc-name">{{ docType }}</span>
+                                <span class="file-name" *ngIf="uploadedFiles[docType]">
+                                    {{ uploadedFiles[docType].name }}
+                                </span>
+                                <button type="button" class="btn-remove" *ngIf="uploadedFiles[docType]"
+                                    (click)="removeFile(docType); $event.preventDefault()">
+                                    <i class="material-icons">close</i>
+                                </button>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Review -->
+            <div *ngIf="currentStep === 5" class="form-step">
+                <div class="review-section">
+                    <h3>Informations Personnelles</h3>
+                    <div class="review-grid">
+                        <div><strong>Nom complet:</strong> {{ formData.firstName }} {{ formData.lastName }}</div>
+                        <div><strong>Email:</strong> {{ formData.email }}</div>
+                        <div><strong>Téléphone:</strong> {{ formData.phone }}</div>
+                        <div><strong>Adresse:</strong> {{ formData.address }}, {{ formData.city }}</div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Parcours Académique</h3>
+                    <div class="review-grid">
+                        <div><strong>Dernier diplôme:</strong> {{ formData.lastDiploma }}</div>
+                        <div><strong>Établissement:</strong> {{ formData.lastSchool }}</div>
+                        <div><strong>Année:</strong> {{ formData.graduationYear }}</div>
+                        <div><strong>Moyenne:</strong> {{ formData.averageGrade }}/20</div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Formation Souhaitée</h3>
+                    <div class="review-grid">
+                        <div><strong>Programme:</strong> {{ formData.desiredProgram }}</div>
+                        <div><strong>Niveau:</strong> {{ formData.desiredLevel }}</div>
+                        <div><strong>Session:</strong> {{ formData.startSession }}</div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Documents</h3>
+                    <div class="documents-list">
+                        <div *ngFor="let doc of uploadedFiles | keyvalue" class="doc-item">
+                            <i class="material-icons">description</i>
+                            <span>{{ doc.key }}: {{ doc.value.name }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success" *ngIf="submitSuccess">
+                    <i class="material-icons">check_circle</i>
+                    Candidature soumise avec succès ! Redirection en cours...
+                </div>
+
+                <div class="alert alert-error" *ngIf="submitError">
+                    <i class="material-icons">error</i>
+                    {{ submitError }}
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" (click)="previousStep()" *ngIf="currentStep > 1"
+                    [disabled]="isSubmitting">
+                    <i class="material-icons">arrow_back</i> Précédent
+                </button>
+                <button type="button" class="btn-primary" (click)="nextStep()" *ngIf="currentStep < totalSteps"
+                    [disabled]="!validateCurrentStep()">
+                    Suivant <i class="material-icons">arrow_forward</i>
+                </button>
+                <button type="button" class="btn-submit" (click)="submitApplication()"
+                    *ngIf="currentStep === totalSteps" [disabled]="isSubmitting">
+                    <i class="material-icons">send</i> {{ isSubmitting ? 'Envoi en cours...' : 'Soumettre la
+                    candidature' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

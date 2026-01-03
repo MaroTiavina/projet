@@ -5,13 +5,19 @@ export interface Establishment {
     description: string;
     phone: string;
     imageUrl: string;
+    address?: string;
+    city?: string;
+    type?: 'Public' | 'Privé';
+    rating?: number;
+    reviewCount?: number;
+    specialty?: string;
+    levels?: string[];
 }
 
 // Extended model for detail page
 export interface EstablishmentDetail extends Establishment {
     // Hero Information
     logo?: string;
-    type: 'Public' | 'Privé';
     levels: string[]; // e.g., ['Licence', 'Master', 'Doctorat']
     location: {
         city: string;
@@ -74,7 +80,35 @@ export interface EstablishmentDetail extends Establishment {
     // FAQ
     faq: FAQItem[];
 
-    // Contact
+    // Services & Features (New)
+    features?: {
+        wifi: boolean;
+        cafeteria: boolean;
+        library: boolean;
+        housing: boolean;
+        sports: boolean;
+        health: boolean; // Infirmerie
+    };
+
+    // Ratings (New)
+    rating?: number;
+    reviewCount?: number;
+    reviewsDistribution?: {
+        5: number;
+        4: number;
+        3: number;
+        2: number;
+        1: number;
+    };
+
+    // Opening Hours (New)
+    openingHours?: {
+        weekday: string; // e.g. "08:00 - 20:00"
+        weekend: string; // e.g. "09:00 - 18:00" or "Fermé"
+        isOpenNow: boolean;
+    };
+
+    // Contact (Enhanced)
     email: string;
     website?: string;
     socialMedia?: {
@@ -91,6 +125,7 @@ export interface Program {
     duration: string; // 3 ans, 2 ans, etc.
     diploma: string;
     description?: string;
+    careerProspects?: string[]; // Débouchés professionnels
     requiresLogin?: boolean;
 }
 

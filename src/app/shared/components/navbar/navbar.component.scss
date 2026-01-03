@@ -1,13 +1,5 @@
 // Variables
-$primary-color: #2563eb; // Royal Blue
-$secondary-color: #1e40af; // Darker Blue
-$text-color: #1f2937; // Dark Gray
-$light-text: #6b7280; // Light Gray
-$white: #ffffff;
-$bg-color: rgba(255, 255, 255, 0.95);
-$shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-$transition: all 0.3s ease;
-$border-radius: 8px;
+@use 'globals/colors' as *;
 
 :host {
   display: block;
@@ -21,7 +13,7 @@ $border-radius: 8px;
   background-color: $bg-color;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: $shadow;
+  box-shadow: 0 4px 6px -1px $shadow-color;
   padding: 0.75rem 0;
 
   .container {
@@ -44,6 +36,7 @@ $border-radius: 8px;
 
   .logo-icon {
     font-size: 1.75rem;
+    color: $primary-color;
   }
 
   .logo-text {
@@ -52,6 +45,7 @@ $border-radius: 8px;
     color: $text-color;
     letter-spacing: -0.025em;
     background: linear-gradient(135deg, $primary-color, $secondary-color);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -78,24 +72,33 @@ $border-radius: 8px;
       color: $text-color;
       font-weight: 500;
       font-size: 0.95rem;
-      transition: $transition;
-      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 50px; // Pill shape
 
-      &:hover,
-      &.active {
+      .nav-icon {
+        font-size: 1.1rem;
+      }
+
+      &:hover {
+        background-color: rgba($primary-color, 0.05);
         color: $primary-color;
       }
 
-      &.active::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 2px;
+      // Active state (clicked/selected)
+      &.active {
         background-color: $primary-color;
-        border-radius: 2px;
+        color: white;
+        box-shadow: 0 2px 4px rgba($primary-color, 0.2);
+      }
+
+      // Remove the old underline styles if present in other rules or just ensure this overrides logic
+      &.active::after {
+        display: none;
       }
     }
   }
@@ -111,7 +114,7 @@ $border-radius: 8px;
     gap: 4px;
 
     .arrow {
-      font-size: 0.6rem;
+      font-size: 1rem;
       transition: transform 0.2s;
     }
 
@@ -128,7 +131,7 @@ $border-radius: 8px;
     background: $white;
     min-width: 220px;
     padding: 0.5rem;
-    border-radius: $border-radius;
+    border-radius: 8px;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     border: 1px solid rgba(0, 0, 0, 0.05);
     opacity: 0;
@@ -138,6 +141,7 @@ $border-radius: 8px;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    z-index: 1001;
 
     &.right-aligned {
       left: auto;
@@ -146,12 +150,18 @@ $border-radius: 8px;
     }
 
     li a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
       padding: 0.75rem 1rem;
       border-radius: 6px;
       color: $text-color;
       font-weight: 500;
       white-space: nowrap; // Prevent wrapping
+
+      .icon-left {
+        font-size: 1.1rem;
+      }
 
       &:hover {
         background-color: rgba($primary-color, 0.05);
@@ -189,16 +199,61 @@ $border-radius: 8px;
   }
 }
 
+// User Profile Trigger
+.user-profile-trigger {
+  cursor: pointer;
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: $primary-gradient;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $white;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+
+      .name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: $text-color;
+      }
+
+      .role {
+        font-size: 0.75rem;
+        color: $light-text;
+      }
+    }
+
+    .arrow {
+      color: $light-text;
+    }
+  }
+}
+
+
 // Buttons
 .btn-outline {
   background: transparent;
   border: 1px solid #e5e7eb;
   padding: 0.5rem 1rem;
-  border-radius: $border-radius;
+  border-radius: 8px;
   font-weight: 600;
   color: $text-color;
   cursor: pointer;
-  transition: $transition;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -212,25 +267,40 @@ $border-radius: 8px;
   }
 
   .arrow {
-    font-size: 0.6rem;
+    font-size: 1rem;
   }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, $primary-color, $secondary-color);
+  background: $primary-gradient;
   color: white !important; // Override link color
   padding: 0.6rem 1.5rem;
   border-radius: 50px;
   font-weight: 600;
   text-decoration: none;
-  transition: $transition;
+  transition: all 0.3s ease;
   box-shadow: 0 4px 6px rgba($primary-color, 0.2);
   border: none;
   font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 
   &:hover {
     transform: translateY(-1px);
     box-shadow: 0 6px 8px rgba($primary-color, 0.3);
+  }
+}
+
+.nav-link-simple {
+  text-decoration: none;
+  color: $text-color;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $primary-color;
   }
 }
 
@@ -243,16 +313,10 @@ $border-radius: 8px;
   background: none;
   border: none;
   cursor: pointer;
+  color: $text-color;
 
   @media (min-width: 900px) {
     display: none;
-  }
-
-  .bar {
-    width: 25px;
-    height: 2px;
-    background-color: $text-color;
-    transition: $transition;
   }
 }
 
@@ -291,6 +355,9 @@ $border-radius: 8px;
     color: $text-color;
     font-weight: 500;
     font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 
     &:hover {
       color: $primary-color;
@@ -333,6 +400,163 @@ $border-radius: 8px;
       height: 1px;
       background: #e5e7eb;
       width: 100%;
+    }
+
+    .user-mobile-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: $primary-gradient;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+    }
+
+    .logout-btn-mobile {
+      background: none;
+      border: 1px solid #fee2e2;
+      color: #ef4444;
+      padding: 0.8rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #fef2f2;
+      }
+    }
+  }
+}
+
+// =====================================
+// LIGHT THEME OVERRIDES
+// =====================================
+.navbar-light {
+  background-color: $white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: none;
+
+  .logo-text {
+    color: #1e293b;
+    background: none;
+    -webkit-text-fill-color: initial;
+  }
+
+  .nav-links {
+    margin: 0 auto; // Center the navigation links
+
+
+    li a {
+      color: #64748b;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+
+      &:hover {
+        color: $primary-color;
+        background: none;
+      }
+
+      &.active {
+        background: $primary-color; // Blue pill as in image
+        color: white;
+        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+      }
+    }
+  }
+
+  .nav-actions {
+    gap: 1.5rem;
+  }
+
+  // Search Bar
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9; // Light gray bg
+    border-radius: 99px; // Pill shape
+    padding: 0.5rem 1rem;
+    width: 300px;
+    transition: all 0.2s;
+
+    &:focus-within {
+      background: white;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    }
+
+    i {
+      color: #94a3b8;
+      font-size: 1.25rem;
+      margin-right: 0.5rem;
+    }
+
+    input {
+      border: none;
+      background: none;
+      outline: none;
+      font-size: 0.95rem;
+      color: #1e293b;
+      flex: 1;
+
+      &::placeholder {
+        color: #94a3b8;
+      }
+    }
+  }
+
+  // Notification Icon
+  .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    position: relative;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      color: #1e293b;
+    }
+
+    i {
+      font-size: 1.5rem;
+    }
+
+    .badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+  }
+
+  // User Avatar (Simpler)
+  .user-profile-trigger {
+    .user-info {
+      .avatar {
+        background: #2563eb; // Solid blue
+        font-size: 0.9rem;
+        width: 36px;
+        height: 36px;
+      }
     }
   }
 }

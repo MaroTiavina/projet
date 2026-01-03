@@ -1,0 +1,290 @@
+<div class="registration-page">
+
+    <!-- LEFT PANEL: Brand & Welcome -->
+    <div class="brand-panel">
+        <div class="brand-content">
+            <span class="logo-icon">🎓</span>
+            <h1>Rejoignez l'élite</h1>
+            <p>
+                Inscrivez-vous dès maintenant pour accéder aux meilleures opportunités éducatives.
+                Une plateforme unique pour gérer votre avenir.
+            </p>
+            <a routerLink="/" class="btn-outline-white">Retour à l'accueil</a>
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL: Form -->
+    <div class="form-panel">
+        <div class="form-container">
+
+            <!-- FORM CONTENT -->
+            <ng-container *ngIf="!submitSuccess; else successTpl">
+
+                <!-- STEPPER HEADER -->
+                <div class="stepper-header">
+                    <span class="current-step-title">Étape {{currentStep}} sur {{totalSteps}}</span>
+                    <h2>
+                        <ng-container [ngSwitch]="currentStep">
+                            <span *ngSwitchCase="1">Qui êtes-vous ?</span>
+                            <span *ngSwitchCase="2">Votre Parcours</span>
+                            <span *ngSwitchCase="3">Infos Parents</span>
+                            <span *ngSwitchCase="4">Finalisation</span>
+                        </ng-container>
+                    </h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" [style.width.%]="(currentStep / totalSteps) * 100"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 1: IDENTITY -->
+                <form [formGroup]="step1Form" *ngIf="currentStep === 1" class="form-layout">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" formControlName="lastName" placeholder="Votre nom">
+                            <div class="error"
+                                *ngIf="step1Form.get('lastName')?.touched && step1Form.get('lastName')?.invalid">Requis
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Prénom(s)</label>
+                            <input type="text" formControlName="firstName" placeholder="Vos prénoms">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date de naissance</label>
+                            <input type="date" formControlName="birthDate">
+                            <div class="error"
+                                *ngIf="step1Form.get('birthDate')?.touched && step1Form.get('birthDate')?.invalid">
+                                Requis</div>
+                            <small *ngIf="isMinor" class="alert-warning"
+                                style="display:block; margin-top:0.5rem; padding:0.5rem;">Mineur : Accord parental
+                                requis.</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Sexe</label>
+                            <select formControlName="gender">
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nationalité</label>
+                        <input type="text" formControlName="nationality" placeholder="Ex: Malagasy">
+                        <div class="error"
+                            *ngIf="step1Form.get('nationality')?.touched && step1Form.get('nationality')?.invalid">
+                            Requis</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Adresse complète</label>
+                        <input type="text" formControlName="address" placeholder="Lot, Quartier...">
+                        <div class="error"
+                            *ngIf="step1Form.get('address')?.touched && step1Form.get('address')?.invalid">Requis</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ville</label>
+                            <input type="text" formControlName="city" placeholder="Ex: Antananarivo">
+                            <div class="error" *ngIf="step1Form.get('city')?.touched && step1Form.get('city')?.invalid">
+                                Requis</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Région</label>
+                            <input type="text" formControlName="region" placeholder="Ex: Analamanga">
+                            <div class="error"
+                                *ngIf="step1Form.get('region')?.touched && step1Form.get('region')?.invalid">Requis
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" formControlName="phone" placeholder="+261 ...">
+                            <div class="error"
+                                *ngIf="step1Form.get('phone')?.touched && step1Form.get('phone')?.invalid">Numéro
+                                invalide</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email personnel</label>
+                            <input type="email" formControlName="email" placeholder="exemple@email.com">
+                            <div class="error"
+                                *ngIf="step1Form.get('email')?.touched && step1Form.get('email')?.invalid">Email
+                                invalide</div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- STEP 2: ACADEMIC -->
+                <form [formGroup]="step2Form" *ngIf="currentStep === 2" class="form-layout">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Niveau actuel</label>
+                            <select formControlName="currentLevel">
+                                <option value="">Choisir...</option>
+                                <option value="Terminale">Terminale</option>
+                                <option value="Bac+1">Bac +1</option>
+                                <option value="Bac+2">Bac +2</option>
+                                <option value="Bac+3">Licence</option>
+                                <option value="Master">Master</option>
+                            </select>
+                            <div class="error"
+                                *ngIf="step2Form.get('currentLevel')?.touched && step2Form.get('currentLevel')?.invalid">
+                                Requis</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Série / Filière</label>
+                            <input type="text" formControlName="currentClass" placeholder="Ex: Série C">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Etablissement d'origine</label>
+                        <input type="text" formControlName="originEstablishment"
+                            placeholder="Nom du lycée ou université">
+                        <div class="error"
+                            *ngIf="step2Form.get('originEstablishment')?.touched && step2Form.get('originEstablishment')?.invalid">
+                            Requis</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Objectif de formation</label>
+                        <textarea formControlName="formationGoal" rows="4"
+                            placeholder="Quel est votre projet d'études ou professionnel ?"></textarea>
+                        <div class="error"
+                            *ngIf="step2Form.get('formationGoal')?.touched && step2Form.get('formationGoal')?.invalid">
+                            Requis</div>
+                    </div>
+                </form>
+
+                <!-- STEP 3: PARENTS -->
+                <form [formGroup]="step3Form" *ngIf="currentStep === 3" class="form-layout">
+                    <div *ngIf="isMinor" class="alert-warning">
+                        Information requise car vous êtes mineur.
+                    </div>
+                    <div *ngIf="!isMinor" class="alert-info">
+                        Facultatif pour les étudiants majeurs.
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nom complet du parent/tuteur</label>
+                        <input type="text" formControlName="parentFullName" placeholder="Nom et Prénoms">
+                        <div class="error"
+                            *ngIf="step3Form.get('parentFullName')?.touched && step3Form.get('parentFullName')?.invalid">
+                            Requis</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Lien de parenté</label>
+                            <select formControlName="relationship">
+                                <option value="Père">Père</option>
+                                <option value="Mère">Mère</option>
+                                <option value="Tuteur">Tuteur</option>
+                            </select>
+                            <div class="error"
+                                *ngIf="step3Form.get('relationship')?.touched && step3Form.get('relationship')?.invalid">
+                                Requis</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone parent</label>
+                            <input type="tel" formControlName="parentPhone" placeholder="+261 ...">
+                            <div class="error"
+                                *ngIf="step3Form.get('parentPhone')?.touched && step3Form.get('parentPhone')?.invalid">
+                                Requis</div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- STEP 4: ACCOUNT -->
+                <form [formGroup]="step4Form" *ngIf="currentStep === 4" class="form-layout">
+
+                    <div class="form-group">
+                        <label>Email de connexion</label>
+                        <input type="email" formControlName="accountEmail" placeholder="Utilisé pour se connecter">
+                        <div class="error"
+                            *ngIf="step4Form.get('accountEmail')?.touched && step4Form.get('accountEmail')?.invalid">
+                            Email invalide</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mot de passe</label>
+                            <input type="password" formControlName="password" placeholder="Min 8 caractères">
+                            <div class="error"
+                                *ngIf="step4Form.get('password')?.touched && step4Form.get('password')?.invalid">Requis
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmer mot de passe</label>
+                            <input type="password" formControlName="confirmPassword"
+                                placeholder="Répéter le mot de passe">
+                            <div class="error"
+                                *ngIf="step4Form.hasError('passwordMismatch') && step4Form.get('confirmPassword')?.touched">
+                                Mots de passe différents</div>
+                        </div>
+                    </div>
+
+                    <div class="upload-grid">
+                        <div class="upload-zone">
+                            <label>Acte de naissance</label>
+                            <input type="file" (change)="onFileSelected($event, 'birthCertificate')">
+                            <div class="placeholder">{{ files['birthCertificate'] || 'Glisser ou cliquer' }}</div>
+                        </div>
+                        <div class="upload-zone">
+                            <label>Dernier bulletin</label>
+                            <input type="file" (change)="onFileSelected($event, 'reportCard')">
+                            <div class="placeholder">{{ files['reportCard'] || 'Glisser ou cliquer' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="check-container">
+                            <input type="checkbox" formControlName="termsAccepted">
+                            J'accepte les conditions d'utilisation et la politique de confidentialité.
+                        </label>
+                        <label class="check-container">
+                            <input type="checkbox" formControlName="declarationHonor">
+                            Je certifie l'exactitude des informations fournies.
+                        </label>
+                    </div>
+
+                </form>
+
+                <!-- NAVIGATION ACTIONS -->
+                <div class="form-actions">
+                    <button class="btn-secondary" (click)="prevStep()" [disabled]="currentStep === 1 || isSubmitting">
+                        Retour
+                    </button>
+
+                    <button class="btn-primary" (click)="nextStep()" *ngIf="currentStep < totalSteps">
+                        Continuer
+                    </button>
+
+                    <button class="btn-submit" (click)="submitRegistration()" *ngIf="currentStep === totalSteps"
+                        [disabled]="step4Form.invalid || isSubmitting">
+                        {{ isSubmitting ? 'Finalisation...' : 'Créer mon compte' }}
+                    </button>
+                </div>
+
+            </ng-container>
+
+            <!-- SUCCESS STATE -->
+            <ng-template #successTpl>
+                <div class="success-container">
+                    <div class="icon-success">✨</div>
+                    <h2>Félicitations !</h2>
+                    <p>Votre compte étudiant a été créé avec succès. Vous pouvez maintenant vous connecter.</p>
+                    <button class="btn-primary" routerLink="/login">Accéder à mon espace</button>
+                </div>
+            </ng-template>
+
+        </div>
+    </div>
+</div>

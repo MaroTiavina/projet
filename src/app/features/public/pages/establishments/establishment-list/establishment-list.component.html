@@ -1,0 +1,236 @@
+<div class="establishments-page">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="badge">🎓 ORIENTATION 2025</div>
+            <h1 class="hero-title">
+                Trouvez l'école de<br>
+                <span class="text-accent">vos rêves</span>
+            </h1>
+            <p class="hero-subtitle">
+                Explorez des milliers d'établissements, comparez les programmes et<br>
+                faites le meilleur choix pour votre avenir académique.
+            </p>
+
+            <!-- SEARCH BAR -->
+            <div class="search-container">
+                <div class="search-input-group">
+                    <i class="icon">🔍</i>
+                    <input type="text" placeholder="Rechercher une école, un campus..." [(ngModel)]="searchTerm"
+                        (keyup.enter)="onSearch()" />
+                </div>
+                <div class="search-input-group">
+                    <i class="icon">📍</i>
+                    <input type="text" placeholder="Ville ou code postal" [(ngModel)]="locationTerm"
+                        (keyup.enter)="onSearch()" />
+                </div>
+                <button class="btn-search" (click)="onSearch()">
+                    <i class="icon">🔍</i>
+                    Rechercher
+                </button>
+            </div>
+
+            <!-- QUICK FILTERS -->
+            <div class="quick-filters">
+                <button *ngFor="let filter of quickFilters" class="quick-filter-btn"
+                    [class.active]="activeQuickFilter === filter" (click)="applyQuickFilter(filter)">
+                    {{ filter }}
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-container">
+        <!-- FILTERS SIDEBAR -->
+        <aside class="filters-sidebar" [class.collapsed]="!showFiltersSidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title">
+                    <i class="icon-filter">⚙</i>
+                    Filtres
+                </h3>
+                <button class="btn-clear-all" (click)="clearAllFilters()">Effacer tout</button>
+            </div>
+
+            <div class="filter-sections">
+                <div class="filter-section" *ngFor="let section of filterSections">
+                    <div class="section-header" (click)="toggleFilterSection(section)">
+                        <h4 class="section-title">{{ section.title }}</h4>
+                        <i class="icon-chevron" [class.rotated]="!section.collapsed">▼</i>
+                    </div>
+
+                    <div class="section-content" [class.collapsed]="section.collapsed">
+                        <label class="filter-option" *ngFor="let option of section.options">
+                            <input type="checkbox" [(ngModel)]="option.checked" (change)="onFilterChange()" />
+                            <span class="checkbox-custom"></span>
+                            <span class="option-label">{{ option.label }}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <!-- RESULTS HEADER -->
+            <div class="results-header">
+                <div class="results-info">
+                    <button class="btn-toggle-sidebar" (click)="toggleFiltersSidebar()">
+                        <i class="icon">☰</i>
+                    </button>
+                    <h2 class="results-count">
+                        <strong>{{ filteredEstablishments.length }}</strong> résultats
+                        <span class="search-text" *ngIf="searchTerm || locationTerm">
+                            pour votre recherche
+                        </span>
+                    </h2>
+                </div>
+
+                <div class="results-controls">
+                    <div class="view-toggle">
+                        <button class="btn-view" [class.active]="viewMode === 'grid'" (click)="setViewMode('grid')"
+                            title="Vue grille">
+                            <i class="icon">▦</i>
+                        </button>
+                        <button class="btn-view" [class.active]="viewMode === 'list'" (click)="setViewMode('list')"
+                            title="Vue liste">
+                            <i class="icon">☰</i>
+                        </button>
+                    </div>
+
+                    <select class="sort-select" [(ngModel)]="sortBy" (change)="onFilterChange()">
+                        <option value="relevance">Trier par: Pertinence</option>
+                        <option value="name">Nom</option>
+                        <option value="rating">Note</option>
+                        <option value="recent">Plus récent</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- ACTIVE FILTERS CHIPS -->
+            <div class="active-filters" *ngIf="activeFilters.length > 0 || activeQuickFilter">
+                <div class="filter-chip" *ngIf="activeQuickFilter">
+                    <span>{{ activeQuickFilter }}</span>
+                    <button class="btn-remove" (click)="activeQuickFilter = ''; onFilterChange()">×</button>
+                </div>
+                <div class="filter-chip" *ngFor="let filter of activeFilters">
+                    <span>{{ filter.option.label }}</span>
+                    <button class="btn-remove" (click)="clearFilter(filter.section, filter.option.value)">×</button>
+                </div>
+            </div>
+
+            <!-- ESTABLISHMENTS GRID -->
+            <div class="establishments-grid" [class.list-view]="viewMode === 'list'">
+                <div class="establishment-card" *ngFor="let establishment of paginatedEstablishments"
+                    (click)="viewDetails(establishment.id)">
+                    <!-- Card Image -->
+                    <div class="card-image">
+                        <img [src]="establishment.imageUrl" [alt]="establishment.name" />
+                        <button class="btn-favorite" [class.active]="isFavorite(establishment.id)"
+                            (click)="toggleFavorite(establishment.id, $event)">
+                            <i class="icon-heart">{{ isFavorite(establishment.id) ? '❤' : '🤍' }}</i>
+                        </button>
+
+                        <!-- Badges -->
+                        <div class="card-badges">
+                            <span class="badge badge-type">{{ getEstablishmentBadge(establishment) }}</span>
+                            <span class="badge badge-status"
+                                [class.status-open]="getEstablishmentStatus(establishment) === 'Ouvert'"
+                                [class.status-closed]="getEstablishmentStatus(establishment) === 'Fermé'">
+                                <i class="icon-dot">●</i>
+                                {{ getEstablishmentStatus(establishment) }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="card-content">
+                        <h3 class="card-title">{{ establishment.name }}</h3>
+                        <p class="card-location">
+                            <i class="icon">📍</i>
+                            {{ establishment.city || 'Antananarivo' }}, {{ establishment.category }}
+                        </p>
+
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <i class="icon">🎓</i>
+                                <span>Niveau: {{ establishment.levels?.join(', ') || 'Non spécifié' }}</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="icon">📚</i>
+                                <span>Spécialités: {{ establishment.specialty || establishment.category }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="card-rating">
+                            <div class="stars">
+                                <span *ngFor="let filled of getStarArray(getEstablishmentRating(establishment))"
+                                    class="star" [class.filled]="filled">
+                                    {{ filled ? '★' : '☆' }}
+                                </span>
+                            </div>
+                            <span class="rating-value">{{ getEstablishmentRating(establishment) | number:'1.1-1'
+                                }}</span>
+                            <span class="rating-count">({{ establishment.reviewCount || 100 }} avis)</span>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="card-actions">
+                            <button class="btn-compare" [class.active]="isInCompare(establishment.id)"
+                                (click)="toggleCompare(establishment.id, $event)">
+                                Comparer
+                            </button>
+                            <button class="btn-details" (click)="viewDetails(establishment.id)">
+                                Voir détails →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state" *ngIf="filteredEstablishments.length === 0">
+                <div class="empty-icon">🔍</div>
+                <h3 class="empty-title">Aucun établissement trouvé</h3>
+                <p class="empty-message">
+                    Essayez de modifier vos critères de recherche ou vos filtres.
+                </p>
+                <button class="btn-clear" (click)="clearAllFilters()">
+                    Effacer les filtres
+                </button>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination" *ngIf="totalPages > 1">
+                <button class="btn-page btn-prev" [disabled]="currentPage === 1" (click)="previousPage()">
+                    ‹
+                </button>
+
+                <button *ngFor="let page of pageNumbers" class="btn-page" [class.active]="page === currentPage"
+                    (click)="goToPage(page)">
+                    {{ page }}
+                </button>
+
+                <button class="btn-page btn-next" [disabled]="currentPage === totalPages" (click)="nextPage()">
+                    ›
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPARISON FLOATING BUTTON -->
+    <div class="comparison-float" *ngIf="compareIds.size > 0">
+        <div class="comparison-content">
+            <span class="comparison-count">
+                {{ compareIds.size }} établissement(s) sélectionné(s)
+            </span>
+            <button class="btn-view-comparison" (click)="viewComparison()">
+                Comparer
+            </button>
+            <button class="btn-clear-comparison" (click)="clearComparisons()">
+                ×
+            </button>
+        </div>
+    </div>
+</div>

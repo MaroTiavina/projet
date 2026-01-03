@@ -1,0 +1,200 @@
+<div class="dashboard-container">
+    <!-- Hero Section with User Profile -->
+    <section class="hero-section">
+        <div class="user-profile">
+            <div class="avatar">
+                <img src="assets/default-avatar.png" alt="Profile" *ngIf="!user?.avatar">
+                <img [src]="user?.avatar" alt="Profile" *ngIf="user?.avatar">
+                <span class="action-badge">⚠️ Action Requise</span>
+            </div>
+            <div class="user-info">
+                <h1>Bonjour, {{ user?.name || 'Étudiant' }}</h1>
+                <p class="subtitle">{{ userProgram }}</p>
+                <div class="tags">
+                    <span class="tag"><i class="material-icons">school</i> {{ userUniversity }}</span>
+                    <span class="tag"><i class="material-icons">event</i> Semestre {{ currentSemester }}</span>
+                </div>
+            </div>
+            <button class="btn-edit-profile">
+                <i class="material-icons">edit</i> Modifier le profil
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats Cards Grid -->
+    <section class="stats-section">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="material-icons">description</i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Inscriptions en cours</div>
+                <div class="stat-value">{{ stats.activeEnrollments }}</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="material-icons">folder_open</i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Dossiers incomplets</div>
+                <div class="stat-value">{{ stats.incompleteDossiers }}</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="material-icons">notifications</i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Notifications</div>
+                <div class="stat-value">{{ stats.notifications }}</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="material-icons">event</i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-label">Prochaine échéance</div>
+                <div class="stat-value">{{ nextDeadline }}</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two-Column Layout -->
+    <div class="main-layout">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Quick Actions -->
+            <section class="card quick-actions-card">
+                <h2 class="card-title">Actions Rapides</h2>
+                <div class="actions-grid">
+                    <button class="action-btn" routerLink="/student/apply">
+                        <i class="material-icons">add_circle</i>
+                        <span>Nouvelle Inscription</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="material-icons">upload_file</i>
+                        <span>Déposer un document</span>
+                    </button>
+                    <button class="action-btn" routerLink="/student/support">
+                        <i class="material-icons">support_agent</i>
+                        <span>Contacter support</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Active Enrollments -->
+            <section class="card enrollments-card">
+                <div class="card-header">
+                    <h2 class="card-title">Mes Inscriptions en cours</h2>
+                    <a routerLink="/student/applications" class="link-more">Voir tout</a>
+                </div>
+                <div class="enrollments-table">
+                    <div class="table-header">
+                        <div class="col">ÉTABLISSEMENT</div>
+                        <div class="col">FORMATION</div>
+                        <div class="col">STATUT</div>
+                        <div class="col">DERNIÈRE MAJ</div>
+                        <div class="col">ACTION</div>
+                    </div>
+                    <div class="table-row" *ngFor="let enrollment of activeEnrollments">
+                        <div class="col establishment">
+                            <div class="establishment-logo">{{ enrollment.establishment.charAt(0) }}</div>
+                            <span>{{ enrollment.establishment }}</span>
+                        </div>
+                        <div class="col">{{ enrollment.program }}</div>
+                        <div class="col">
+                            <span class="status-badge" [ngClass]="enrollment.status">
+                                <i class="material-icons" *ngIf="enrollment.status === 'en-attente'">schedule</i>
+                                <i class="material-icons" *ngIf="enrollment.status === 'incomplet'">warning</i>
+                                <i class="material-icons" *ngIf="enrollment.status === 'admis'">check_circle</i>
+                                {{ getStatusLabel(enrollment.status) }}
+                            </span>
+                        </div>
+                        <div class="col">{{ enrollment.lastUpdate }}</div>
+                        <div class="col">
+                            <button class="btn-action">Voir</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommended Orientation -->
+            <section class="card recommendation-card">
+                <div class="recommendation-header">
+                    <i class="material-icons">lightbulb</i>
+                    <h2>Orientation Recommandée</h2>
+                </div>
+                <p class="recommendation-text">
+                    Basé sur votre parcours en Informatique, le <strong>Master en Cybersécurité</strong>
+                    à l'Université de Lyon pourrait vous intéresser.
+                </p>
+                <button class="btn-discover">
+                    Découvrir le programme <i class="material-icons">arrow_forward</i>
+                </button>
+            </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+            <!-- Upcoming Deadlines -->
+            <section class="card deadlines-card">
+                <div class="card-header-icon">
+                    <i class="material-icons">event</i>
+                    <h2 class="card-title">Échéances à venir</h2>
+                </div>
+                <div class="deadlines-list">
+                    <div class="deadline-item" *ngFor="let deadline of upcomingDeadlines">
+                        <div class="deadline-date">
+                            <div class="month">{{ deadline.month }}</div>
+                            <div class="day">{{ deadline.day }}</div>
+                        </div>
+                        <div class="deadline-content">
+                            <h4>{{ deadline.title }}</h4>
+                            <p>{{ deadline.description }}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Document Status -->
+            <section class="card documents-card">
+                <div class="card-header">
+                    <h2 class="card-title">État des documents</h2>
+                    <span class="progress-percent">{{ documentProgress }}%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="documentProgress"></div>
+                </div>
+                <div class="documents-list">
+                    <div class="document-item" *ngFor="let doc of documents">
+                        <i class="material-icons" [class.completed]="doc.status === 'completed'"
+                            [class.warning]="doc.status === 'missing'">
+                            {{ doc.status === 'completed' ? 'check_circle' : 'warning' }}
+                        </i>
+                        <span>{{ doc.name }}</span>
+                    </div>
+                </div>
+                <button class="btn-manage-docs">Gérer mes documents</button>
+            </section>
+
+            <!-- Recent Activities -->
+            <section class="card activities-card">
+                <h2 class="card-title">Activités Récentes</h2>
+                <div class="activities-list">
+                    <div class="activity-item" *ngFor="let activity of recentActivities">
+                        <div class="activity-dot"></div>
+                        <div class="activity-content">
+                            <p>{{ activity.text }}</p>
+                            <span class="activity-time">{{ activity.time }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

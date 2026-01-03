@@ -1,0 +1,211 @@
+<div class="support-page-modern">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+        <div class="badge-pill">CENTRE D'AIDE</div>
+        <h1 class="hero-title">Support & Assistance</h1>
+        <p class="hero-subtitle">Bienvenue sur le centre d'aide de l'Espace Public. Retrouvez des guides, des tutoriels
+            et contactez notre équipe pour toute question.</p>
+
+        <div class="main-search-container">
+            <i class="material-icons search-icon">search</i>
+            <input type="text" placeholder="Rechercher une réponse, un guide, un mot-clé..." [(ngModel)]="searchTerm">
+            <button class="btn-arrow-right"><i class="material-icons">arrow_forward</i></button>
+        </div>
+    </header>
+
+    <div class="container main-content">
+
+        <!-- THREE MAIN CARDS -->
+        <div class="cards-chemins-grid">
+            <!-- Card 1 -->
+            <div class="chemin-card">
+                <div class="icon-bubble blue">
+                    <i class="material-icons">settings_suggest</i>
+                </div>
+                <h3>Problèmes de connexion</h3>
+                <p>Réinitialiser votre mot de passe, compte bloqué ou identifiant oublié.</p>
+                <a href="#" class="link-action">Consulter <i class="material-icons">arrow_forward</i></a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="chemin-card">
+                <div class="icon-bubble blue-dark">
+                    <i class="material-icons">school</i>
+                </div>
+                <h3>Espace Étudiant</h3>
+                <p>Gestion du dossier, inscription aux cours et accès aux ressources.</p>
+                <a href="#" class="link-action">Consulter <i class="material-icons">arrow_forward</i></a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="chemin-card">
+                <div class="icon-bubble blue-light">
+                    <i class="material-icons">business</i>
+                </div>
+                <h3>Espace Établissement</h3>
+                <p>Gérer les accès, publier des annonces et administration générale.</p>
+                <a href="#" class="link-action">Consulter <i class="material-icons">arrow_forward</i></a>
+            </div>
+        </div>
+
+        <!-- SYSTEM STATUS BANNER -->
+        <div class="system-status-banner">
+            <div class="status-indicator">
+                <i class="material-icons check-icon">check_circle</i>
+                <div>
+                    <strong>Tous les systèmes sont opérationnels</strong>
+                    <span class="update-time">Dernière mise à jour: Aujourd'hui à 09:42</span>
+                </div>
+            </div>
+            <a href="#" class="link-history">Voir l'historique des incidents</a>
+        </div>
+
+        <!-- TWO COLUMNS: FAQ & GUIDES -->
+        <div class="knowledge-grid">
+
+            <!-- LEFT: FAQ -->
+            <div class="faq-section">
+                <div class="section-header-row">
+                    <h2>Questions Fréquentes</h2>
+                    <div class="category-pills">
+                        <button *ngFor="let cat of faqCategories" class="pill"
+                            [class.active]="selectedFaqCategory === cat" (click)="setFaqCategory(cat)">
+                            {{ cat }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="accordion-list">
+                    <div class="accordion-item" *ngFor="let faq of filteredFaqs" [class.open]="faq.isOpen">
+                        <div class="accordion-head" (click)="toggleFaq(faq.id)">
+                            <span>{{ faq.question }}</span>
+                            <i class="material-icons arrow">expand_more</i>
+                        </div>
+                        <div class="accordion-body" *ngIf="faq.isOpen">
+                            <p>{{ faq.answer }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view-all-container">
+                    <button class="btn-text">Voir toutes les questions</button>
+                </div>
+            </div>
+
+            <!-- RIGHT: GUIDES -->
+            <div class="guides-section">
+                <h2>Guides & Tutoriels</h2>
+
+                <div class="guide-card" *ngFor="let guide of guides">
+                    <div class="guide-thumb"
+                        [style.background-image]="'url(' + (guide.imageUrl || 'assets/images/placeholder.jpg') + ')'">
+                        <div class="play-overlay" *ngIf="guide.type === 'VIDEO'">
+                            <i class="material-icons">play_circle_filled</i>
+                        </div>
+                        <div class="doc-overlay" *ngIf="guide.type === 'ARTICLE'">
+                            <i class="material-icons">description</i>
+                        </div>
+                    </div>
+                    <div class="guide-content">
+                        <span class="guide-meta text-blue">{{ guide.type }} • {{ guide.duration }}</span>
+                        <h3>{{ guide.title }}</h3>
+                        <p>{{ guide.description }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div class="contact-support-section">
+            <div class="contact-grid">
+
+                <!-- LEFT CONTENT -->
+                <div class="contact-info">
+                    <h2>Besoin d'aide supplémentaire ?</h2>
+                    <p class="intro-text">Si vous ne trouvez pas la réponse à votre question, notre équipe est
+                        disponible pour vous aider.</p>
+
+                    <div class="contact-methods">
+                        <div class="method-item">
+                            <div class="icon-box"><i class="material-icons">phone</i></div>
+                            <div class="details">
+                                <span class="label">Téléphone</span>
+                                <strong class="value text-blue">+261 20 22 356 02</strong>
+                                <span class="sub">Lun-Ven, 8h-17h EAT</span>
+                            </div>
+                        </div>
+
+                        <div class="method-item">
+                            <div class="icon-box"><i class="material-icons">email</i></div>
+                            <div class="details">
+                                <span class="label">Email</span>
+                                <strong class="value text-blue">support@mesupres.gov.mg</strong>
+                                <span class="sub">Réponse sous 24h</span>
+                            </div>
+                        </div>
+
+                        <div class="method-item">
+                            <div class="icon-box"><i class="material-icons">chat</i></div>
+                            <div class="details">
+                                <span class="label">Chat en direct</span>
+                                <strong class="value green-text">● Conseillers disponibles</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="urgent-note">
+                        <i class="material-icons">info</i>
+                        <p>Pour les urgences techniques, veuillez consulter d'abord la page de statut des services.</p>
+                    </div>
+                </div>
+
+                <!-- RIGHT FORM -->
+                <div class="contact-form-wrapper">
+                    <form (ngSubmit)="onSubmit(f)" #f="ngForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nom complet</label>
+                                <input type="text" name="name" [(ngModel)]="contactData.name" placeholder="Jean Dupont"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label>Adresse email</label>
+                                <input type="email" name="email" [(ngModel)]="contactData.email"
+                                    placeholder="jean@exemple.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type de demande</label>
+                            <select name="subject" [(ngModel)]="contactData.subject" required>
+                                <option value="" disabled selected>Sélectionnez un sujet</option>
+                                <option value="technical">Problème Technique</option>
+                                <option value="admin">Administratif</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" [(ngModel)]="contactData.message" rows="4"
+                                placeholder="Décrivez votre problème en détail..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+                            Envoyer la demande ➤
+                        </button>
+
+                        <p class="privacy-note">En soumettant ce formulaire, vous acceptez notre politique de traitement
+                            des données personnelles.</p>
+
+                        <div class="success-message" *ngIf="submitSuccess">Message envoyé !</div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

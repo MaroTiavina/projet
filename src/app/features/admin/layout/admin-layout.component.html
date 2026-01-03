@@ -1,0 +1,11 @@
+<div class="dashboard-shell">
+    <app-navbar [menuItems]="menuItems" [user]="currentUser" mode="dashboard" (logout)="logout()">
+    </app-navbar>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="content-container">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>
