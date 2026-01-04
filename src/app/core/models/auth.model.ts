@@ -1,10 +1,5 @@
-export interface User {
-    id: string;
-    email: string;
-    name: string;
-    role: 'STUDENT' | 'ESTABLISHMENT' | 'ADMIN';
-    avatar?: string;
-}
+import { User } from '../../shared/models/user.model';
+
 
 export interface EstablishmentDashboardStats {
     totalStudents: number;

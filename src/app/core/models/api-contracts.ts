@@ -17,11 +17,15 @@ export interface LoginResponse {
     message?: string;
 }
 
+import { Role } from '../../shared/models/role.enum';
+
+// ...
+
 export interface UserDTO {
     id: string;
     email: string;
     name: string;
-    role: 'STUDENT' | 'ESTABLISHMENT' | 'ADMIN';
+    role: Role;
     avatar?: string;
     createdAt?: string;
 }

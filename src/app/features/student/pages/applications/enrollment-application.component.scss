@@ -1,0 +1,474 @@
+@use 'sass:color';
+
+// Modern Color Palette & Variables
+$primary: #2563eb;
+$primary-dark: #1e40af;
+$primary-light: #60a5fa;
+$secondary: #64748b;
+$success: #10b981;
+$danger: #ef4444;
+$warning: #f59e0b;
+
+$text-dark: #1e293b;
+
+$bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+$card-bg: rgba(255, 255, 255, 0.95);
+$glass-border: 1px solid rgba(255, 255, 255, 0.5);
+$shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+$shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+$shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+
+$transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.enrollment-application {
+    min-height: 100vh;
+    background: $bg-gradient;
+    padding: 2rem 1rem;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #334155;
+}
+
+// Header Section
+.app-header {
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+    animation: slideDown 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    .btn-back {
+        background: white;
+        border: $glass-border;
+        padding: 0.6rem 1.25rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: $transition-base;
+        margin-bottom: 1.5rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $secondary;
+        font-weight: 500;
+        box-shadow: $shadow-sm;
+
+        &:hover {
+            color: $primary;
+            transform: translateX(-4px);
+            box-shadow: $shadow-md;
+        }
+    }
+
+    .header-content {
+        background: $card-bg;
+        backdrop-filter: blur(8px);
+        padding: 2.5rem;
+        border-radius: 20px;
+        border: $glass-border;
+        box-shadow: $shadow-lg;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, $primary, $primary-light);
+        }
+
+        .title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, $primary-dark, $primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 0.75rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .establishment-name {
+            font-size: 1.2rem;
+            color: $secondary;
+            font-weight: 500;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+
+            &::before,
+            &::after {
+                content: '•';
+                opacity: 0.5;
+            }
+        }
+    }
+}
+
+// Form Sections
+.form-section {
+    background: $card-bg;
+    padding: 2.5rem;
+    border-radius: 20px;
+    border: $glass-border;
+    box-shadow: $shadow-md;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(8px);
+    transition: $transition-base;
+    animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-lg;
+    }
+
+    // Staggered entrance
+    @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+            animation-delay: #{$i * 0.1}s;
+        }
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+        .icon {
+            font-size: 1.75rem;
+            background: rgba($primary, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $primary;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+            flex: 1;
+        }
+    }
+}
+
+// Modern Inputs
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    &.full-width {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        transition: $transition-base;
+
+        .required {
+            color: $danger;
+            margin-left: 0.25rem;
+        }
+    }
+
+    .form-control {
+        padding: 0.875rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: $transition-base;
+        background: #f8fafc;
+        color: #1e293b;
+
+        &:focus {
+            outline: none;
+            border-color: $primary;
+            background: white;
+            box-shadow: 0 0 0 4px rgba($primary, 0.1);
+        }
+
+        &:hover:not(:focus) {
+            border-color: #cbd5e1;
+        }
+
+        &.invalid {
+            border-color: $danger;
+            background: rgba($danger, 0.02);
+
+            &:focus {
+                box-shadow: 0 0 0 4px rgba($danger, 0.1);
+            }
+        }
+    }
+}
+
+// Enhanced Document Upload
+.documents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.document-item {
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: $transition-base;
+    background: rgba(255, 255, 255, 0.5);
+
+    &:hover {
+        border-color: $primary;
+        background: rgba($primary, 0.02);
+        transform: scale(1.01);
+    }
+
+    .document-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+
+        .doc-icon {
+            font-size: 1.5rem;
+            color: $primary;
+        }
+
+        .doc-name {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+    }
+
+    .file-input {
+        display: none;
+    }
+
+    .file-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        color: $primary;
+        transition: $transition-base;
+        box-shadow: $shadow-sm;
+
+        &:hover {
+            background: $primary;
+            color: white;
+            border-color: $primary;
+            box-shadow: $shadow-md;
+        }
+    }
+
+    .file-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: #ecfdf5;
+        border-radius: 12px;
+        border: 1px solid #a7f3d0;
+        animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: #10b981;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .file-meta {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            .file-name {
+                font-weight: 600;
+                color: #064e3b;
+            }
+
+            .file-size {
+                font-size: 0.85rem;
+                color: #059669;
+            }
+        }
+    }
+}
+
+// Summary Card
+.summary-section {
+    background: linear-gradient(135deg, white 0%, #f0f9ff 100%);
+    border: none;
+    box-shadow: $shadow-lg;
+
+    .summary-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .summary-item {
+        background: white;
+        padding: 1.25rem;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .label {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .status {
+            padding: 0.4rem 0.8rem;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+
+            &.complete {
+                background: #ecfdf5;
+                color: #059669;
+            }
+        }
+    }
+}
+
+// Action Buttons
+.form-actions {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: flex-end;
+    animation: fadeInUp 0.6s 0.4s backwards;
+
+    button {
+        padding: 1rem 2.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: $transition-base;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #475569;
+        box-shadow: $shadow-sm;
+        border: 1px solid #e2e8f0;
+
+        &:hover {
+            background: #f8fafc;
+            color: $text-dark;
+            box-shadow: $shadow-md;
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba($primary, 0.4);
+
+        &:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba($primary, 0.5);
+            background: linear-gradient(135deg, color.adjust($primary, $lightness: 5%) 0%, $primary 100%);
+        }
+
+        &:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+    }
+}
+
+// Animations Keyframes
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

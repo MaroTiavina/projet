@@ -1,4 +1,4 @@
-export type NewsCategory = 'Inscriptions' | 'Établissements' | 'Calendrier' | 'Maintenance' | 'Annonces officielles';
+export type NewsCategory = 'Inscriptions' | 'Établissements' | 'Calendrier' | 'Maintenance' | 'Annonces officielles' | 'Vie Étudiante' | 'Événements' | 'Académique' | 'Partenaires' | 'Universite';
 export type NewsAudience = 'Étudiant' | 'Parent' | 'Établissement' | 'Tous';
 
 export interface News {

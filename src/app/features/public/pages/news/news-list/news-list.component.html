@@ -1,0 +1,230 @@
+<div class="news-page">
+
+    <!-- HERO SECTION -->
+    <header class="news-header">
+        <div class="header-content">
+            <span class="badge-campus">● ACTUALITÉS</span>
+            <h1 class="header-title">Découvrez les <br> <span class="text-blue">dernières nouvelles</span></h1>
+            <p class="header-subtitle">Restez connecté à la vie académique. Annonces officielles, événements culturels
+                et opportunités en temps réel.</p>
+        </div>
+
+        <div class="header-search">
+            <div class="search-box">
+                <i class="material-icons search-icon">search</i>
+                <input type="text" placeholder="Rechercher une actualité...">
+                <button class="btn-filter-icon"><i class="material-icons">tune</i></button>
+            </div>
+            <div class="suggestions">
+                <span>SUGGESTIONS :</span>
+                <a href="#">Bourses</a>
+                <a href="#">Concours</a>
+                <a href="#">Logement</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- FILTERS BAR -->
+    <section class="filters-bar">
+        <div class="categories-row">
+            <button *ngFor="let cat of categories" class="cat-pill" [class.active]="selectedCategory === cat"
+                (click)="selectCategory(cat)">
+                {{ cat }}
+            </button>
+        </div>
+
+        <div class="options-row">
+            <div class="dropdowns">
+                <div class="dropdown-trigger">
+                    <i class="material-icons">calendar_today</i>
+                    <span>Date: <strong>{{ filterDate }}</strong></span>
+                    <i class="material-icons arrow">expand_more</i>
+                </div>
+                <div class="dropdown-trigger">
+                    <i class="material-icons">business</i>
+                    <span>Établissement: <strong>{{ filterEstablishment }}</strong></span>
+                    <i class="material-icons arrow">expand_more</i>
+                </div>
+                <div class="dropdown-trigger">
+                    <i class="material-icons">priority_high</i>
+                    <span>Importance: <strong>{{ filterImportance }}</strong></span>
+                    <i class="material-icons arrow">expand_more</i>
+                </div>
+            </div>
+
+            <!-- Removed "Non lus" toggle for public as it implies state tracking -->
+        </div>
+    </section>
+
+    <!-- MAIN GRID 2 COLS -->
+    <div class="content-layout">
+
+        <!-- LEFT COLUMN: FEED -->
+        <main class="news-feed">
+
+            <!-- URGENT CARD -->
+            <div class="news-card card-urgent" *ngFor="let news of newsList | slice:0:1">
+                <div class="urgent-header">
+                    <span class="badge-urgent"><i class="material-icons warning-icon">warning</i> URGENT</span>
+                    <i class="material-icons more-icon">more_horiz</i>
+                </div>
+
+                <h3 class="urgent-title">{{ news.title }}</h3>
+                <i class="material-icons check-icon">check_circle</i>
+
+                <p class="urgent-desc">{{ news.summary }}</p>
+
+                <div class="urgent-footer">
+                    <div class="urgent-meta">
+                        <span class="time"><i class="material-icons">schedule</i> {{ news.timeAgo }}</span>
+                        <span class="establishment"><i class="material-icons">account_balance</i> {{ news.establishment
+                            }}</span>
+                    </div>
+                    <button class="btn-details-light">Voir les détails</button>
+                </div>
+            </div>
+
+            <div class="feed-header">
+                <h2>Fil d'actualité</h2>
+                <span class="feed-count">12 nouvelles</span>
+            </div>
+
+            <!-- STANDARD CARDS -->
+            <ng-container *ngFor="let news of newsList | slice:1">
+
+                <!-- STANDARD IMAGE LEFT -->
+                <div class="news-card card-standard" *ngIf="news.type === 'standard'">
+                    <div class="card-img" [style.background-image]="'url(' + news.imageUrl + ')'"></div>
+                    <div class="card-content">
+                        <div class="top-row">
+                            <span class="badge-pill blue">Vie étudiante</span>
+                            <!-- Removed specific "Non lu" status for public -->
+                        </div>
+                        <h3 class="card-title">{{ news.title }}</h3>
+                        <p class="card-summary">{{ news.summary }}</p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <div class="avatar-circle brown">S</div>
+                                <span class="author-name">{{ news.author }}</span>
+                                <span class="dot">•</span>
+                                <span class="date">{{ news.timeAgo }}</span>
+                            </div>
+                            <div class="actions">
+                                <i class="material-icons">bookmark_border</i>
+                                <i class="material-icons">share</i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATUS (TEXT ONLY) -->
+                <div class="news-card card-status" *ngIf="news.type === 'status'">
+                    <div class="card-content">
+                        <div class="status-badge-row">
+                            <span class="badge-pill purple">Bourses & Aides</span>
+                        </div>
+                        <h3 class="card-title">{{ news.title }}</h3>
+                        <p class="card-summary">{{ news.summary }}</p>
+                        <div class="card-footer">
+                            <div class="author-info">
+                                <div class="avatar-circle green-dark">C</div> <!-- CROUS icon placeholder -->
+                                <span class="author-name">{{ news.author }}</span>
+                                <span class="dot">•</span>
+                                <span class="date">{{ news.timeAgo }}</span>
+                            </div>
+                            <button class="link-read-more">Lire plus</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HIGHLIGHT (LARGE PROFILE) -->
+                <div class="news-card card-highlight" *ngIf="news.type === 'highlight'">
+                    <div class="highlight-img-wrapper">
+                        <!-- Safe placeholder -->
+                        <img [src]="news.imageUrl || 'assets/images/placeholder.jpg'" alt="Conférence"
+                            class="illustration-img" style="width:100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="card-content">
+                        <span class="badge-pill orange">Événements</span>
+                        <h3 class="card-title">{{ news.title }}</h3>
+                        <p class="card-summary">{{ news.summary }}</p>
+                        <div class="card-footer highlight-footer">
+                            <div class="meta-row">
+                                <i class="material-icons">school</i>
+                                <span>{{ news.author }}</span>
+                                <span class="dot">•</span>
+                                <span>{{ news.timeAgo }}</span>
+                            </div>
+                            <a href="#" class="link-action">En savoir plus <i
+                                    class="material-icons">arrow_forward</i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </ng-container>
+
+            <!-- LOADING SPINNER -->
+            <div class="feed-loader">
+                <div class="spinner"></div>
+                <span>Chargement des actualités anciennes...</span>
+            </div>
+
+        </main>
+
+        <!-- RIGHT COLUMN: SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- ÉTABLISSEMENTS (Renamed from Mes Etablissements) -->
+            <div class="widget establishment-widget">
+                <h3 class="widget-title">FILTRER PAR SOURCE</h3>
+                <div class="establishment-list">
+                    <div class="est-item" *ngFor="let est of myEstablishments">
+                        <div class="checkbox-custom" [class.checked]="est.checked"
+                            (click)="toggleEstablishment(est.id)">
+                            <i class="material-icons" *ngIf="est.checked">check</i>
+                        </div>
+                        <!-- Removed specific user colors logic if needed, but keeping for rich UI -->
+                        <div class="est-badge" [ngClass]="est.color">{{ est.code }}</div>
+                        <span class="est-name">{{ est.name }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AGENDA RAPIDE -->
+            <div class="widget agenda-widget">
+                <div class="widget-header">
+                    <h3 class="widget-title">AGENDA PUBLIC</h3>
+                    <a href="#" class="link-view-all">Voir tout</a>
+                </div>
+                <div class="agenda-list">
+                    <div class="agenda-item" *ngFor="let item of agendaItems">
+                        <div class="date-block">
+                            <span class="month">{{ item.month }}</span>
+                            <span class="day">{{ item.day }}</span>
+                        </div>
+                        <div class="event-info">
+                            <h4 class="event-title">{{ item.title }}</h4>
+                            <span class="event-time">{{ item.time }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEWSLETTER WIDGET (Replaced Notification widget for Public) -->
+            <div class="widget newsletter-widget"
+                style="background: #2563eb; color: white; border-radius: 16px; padding: 1.5rem; text-align: center;">
+                <div class="bell-icon-wrapper"
+                    style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                    <i class="material-icons">mail_outline</i>
+                </div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Restez informé !</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.9;">Recevez les dernières actualités
+                    académiques directement par email.</p>
+                <button class="btn-config"
+                    style="background: white; color: #2563eb; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700; cursor: pointer;">S'inscrire</button>
+            </div>
+
+        </aside>
+
+    </div>
+</div>

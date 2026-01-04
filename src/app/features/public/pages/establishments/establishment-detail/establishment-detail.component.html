@@ -1,0 +1,332 @@
+<div class="detail-page" *ngIf="!isLoading && establishment">
+    <!-- HEADER SECTION -->
+    <div class="page-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="establishment-logo">
+                    <img [src]="establishment.logo || establishment.imageUrl" [alt]="establishment.name" />
+                </div>
+                <div class="establishment-info">
+                    <h1 class="establishment-name">{{ establishment.name }}</h1>
+                    <div class="rating-section">
+                        <div class="stars">
+                            <span *ngFor="let filled of getStarArray(getRating())" class="star" [class.filled]="filled">
+                                {{ filled ? '★' : '☆' }}
+                            </span>
+                        </div>
+                        <span class="rating-value">{{ getRating() | number:'1.1-1' }}</span>
+                        <span class="rating-count">({{ getReviewCount() }} avis)</span>
+                    </div>
+                    <a class="university-link" [href]="establishment.website" target="_blank">
+                        🌐 Visiter le site de l'université
+                    </a>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-favorite" [class.active]="isFavorite" (click)="toggleFavorite()">
+                    <i class="icon-heart">{{ isFavorite ? '❤' : '🤍' }}</i>
+                    Favori
+                </button>
+                <button class="btn-enroll" (click)="onApply()">
+                    S'inscrire maintenant →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <nav class="tabs-navigation">
+        <button class="tab-btn" [class.active]="activeTab === 'presentation'" (click)="setActiveTab('presentation')">
+            Présentation
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'formations'" (click)="setActiveTab('formations')">
+            Formations
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'admission'" (click)="setActiveTab('admission')">
+            Admission & Frais
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'vie-etudiante'" (click)="setActiveTab('vie-etudiante')">
+            Vie Étudiante
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'contact'" (click)="setActiveTab('contact')">
+            Contact
+        </button>
+    </nav>
+
+    <!-- TAB CONTENT -->
+    <div class="tab-content">
+        <!-- PRESENTATION TAB -->
+        <div class="tab-panel" *ngIf="activeTab === 'presentation'">
+            <!-- À PROPOS DE L'ÉTABLISSEMENT -->
+            <section class="about-section">
+                <h2 class="section-title">
+                    <i class="icon">ℹ</i>
+                    À propos de l'établissement
+                </h2>
+
+                <div class="about-description">
+                    <p>{{ establishment.fullDescription }}</p>
+                    <p *ngIf="establishment.mission">{{ establishment.mission }}</p>
+                </div>
+
+                <!-- STATISTICS CARDS -->
+                <div class="statistics-grid">
+                    <div class="stat-card" *ngFor="let stat of getStatistics()">
+                        <div class="stat-icon">{{ stat.icon }}</div>
+                        <div class="stat-value">{{ stat.value }}</div>
+                        <div class="stat-label">{{ stat.label }}</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FORMATIONS TAB -->
+        <div class="tab-panel" *ngIf="activeTab === 'formations'">
+            <section class="formations-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="icon">📚</i>
+                        Nos Formations
+                    </h2>
+                    <a class="view-all-link">Tout voir →</a>
+                </div>
+
+                <div class="formations-grid">
+                    <div class="formation-card" *ngFor="let program of establishment.programs.slice(0, 6)">
+                        <div class="formation-icon">
+                            {{ program.level.includes('Master') ? '🎓' :
+                            program.level.includes('Licence') ? '📖' :
+                            program.level.includes('BTS') ? '📝' : '🎯' }}
+                        </div>
+                        <div class="formation-content">
+                            <div class="formation-level">{{ program.level }}</div>
+                            <h3 class="formation-name">{{ program.name }}</h3>
+                            <div class="formation-meta">
+                                <span class="meta-item">
+                                    <i class="icon">⏱</i>
+                                    {{ program.duration }}
+                                </span>
+                                <span class="badge-level">Bac +{{ program.level.includes('Master') ? '5' :
+                                    program.level.includes('Licence') ? '3' : '2' }}</span>
+                            </div>
+                            <p class="formation-description" *ngIf="program.description">
+                                {{ program.description }}
+                            </p>
+
+                            <!-- DÉBOUCHÉS -->
+                            <div class="career-prospects"
+                                *ngIf="program.careerProspects && program.careerProspects.length > 0">
+                                <h4 class="prospects-title">💼 Débouchés professionnels :</h4>
+                                <ul class="prospects-list">
+                                    <li *ngFor="let prospect of program.careerProspects.slice(0, 4)">{{ prospect }}</li>
+                                    <li *ngIf="program.careerProspects.length > 4" class="more-prospects">
+                                        +{{ program.careerProspects.length - 4 }} autres débouchés...
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="btn-details">Détails</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ADMISSION & FRAIS TAB -->
+        <div class="tab-panel" *ngIf="activeTab === 'admission'">
+            <section class="admission-section">
+                <h2 class="section-title">
+                    <i class="icon">📋</i>
+                    Admission & Frais
+                </h2>
+
+                <div class="admission-grid">
+                    <!-- LEFT: CONDITIONS & DOCUMENTS -->
+                    <div class="admission-left">
+                        <div class="conditions-box">
+                            <h3 class="box-title">
+                                <i class="icon">✓</i>
+                                Conditions & Documents
+                            </h3>
+
+                            <div class="checklist">
+                                <h4>PRÉ-REQUIS</h4>
+                                <div class="checklist-item">
+                                    <i class="icon-check">✓</i>
+                                    <span>{{ establishment.admissionRequirements.minimumLevel }}</span>
+                                </div>
+                            </div>
+
+                            <div class="checklist">
+                                <h4>DOCUMENTS À FOURNIR</h4>
+                                <div class="checklist-item" *ngFor="let doc of getRequiredDocuments()">
+                                    <i class="icon-check">✓</i>
+                                    <span>{{ doc }}</span>
+                                </div>
+                            </div>
+
+                            <div class="dates-section">
+                                <h4>Frais et délais</h4>
+                                <p class="info-text">Entre 150000 Ariary et 750000 Ariary (selon le dossier)</p>
+                                <p class="info-text">Délai de traitement : 2 à 4 semaines</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: PRICING CARD -->
+                    <div class="admission-right">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Frais de scolarité</h3>
+                                <p class="pricing-subtitle">Pour toute l'année académique</p>
+                            </div>
+
+                            <div class="pricing-amount">
+                                <span class="currency">💰</span>
+                                <span class="amount">{{ getAnnualFees() }}</span>
+                                <span class="period">/an</span>
+                            </div>
+
+                            <div class="pricing-details">
+                                <p>💳 Paiement en 3 fois possible</p>
+                                <p>📋 Frais d'inscription inclus</p>
+                                <p>📄 Bourses disponibles selon critères</p>
+                            </div>
+
+                            <button class="btn-procedure">
+                                Voir les modalités de paiement
+                            </button>
+                        </div>
+
+                        <!-- CALCULATRICE BOX -->
+                        <div class="calculator-box">
+                            <h4>💰 Calculatrice</h4>
+                            <p>📊 Nombre de places : 300 environ</p>
+                            <p>📈 Frais d'inscription : 50000 Ariary une fois</p>
+                            <p class="note">Ces informations sont données à titre indicatif. Contactez l'établissement.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VIE ÉTUDIANTE TAB -->
+        <div class="tab-panel" *ngIf="activeTab === 'vie-etudiante'">
+            <section class="campus-section">
+                <h2 class="section-title">
+                    <i class="icon">🏫</i>
+                    Vie de Campus & Services
+                </h2>
+
+                <div class="campus-grid">
+                    <div class="campus-card" *ngFor="let service of campusServices">
+                        <div class="campus-image">
+                            <img [src]="service.image" [alt]="service.title" />
+                            <div class="campus-overlay">
+                                <h3 class="campus-title">{{ service.title }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT TAB -->
+        <div class="tab-panel" *ngIf="activeTab === 'contact'">
+            <section class="contact-section">
+                <h2 class="section-title">
+                    <i class="icon">📍</i>
+                    Localisation & Contact
+                </h2>
+
+                <div class="contact-grid">
+                    <!-- LEFT: CONTACT INFO -->
+                    <div class="contact-info">
+                        <h3>Nous contacter</h3>
+
+                        <div class="contact-list">
+                            <div class="contact-item">
+                                <i class="contact-icon">📍</i>
+                                <div class="contact-details">
+                                    <div class="contact-label">Adresse</div>
+                                    <div class="contact-value">
+                                        {{ establishment.location.address }}<br>
+                                        {{ establishment.location.city }}, {{ establishment.location.region }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <i class="contact-icon">📞</i>
+                                <div class="contact-details">
+                                    <div class="contact-label">Téléphone</div>
+                                    <div class="contact-value">
+                                        <a [href]="'tel:' + establishment.phone">{{ establishment.phone }}</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <i class="contact-icon">✉</i>
+                                <div class="contact-details">
+                                    <div class="contact-label">Email</div>
+                                    <div class="contact-value">
+                                        <a [href]="'mailto:' + establishment.email">{{ establishment.email }}</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SOCIAL MEDIA -->
+                        <div class="social-media" *ngIf="establishment.socialMedia">
+                            <h4>Suivez-nous</h4>
+                            <div class="social-links">
+                                <a *ngIf="establishment.socialMedia.facebook"
+                                    [href]="establishment.socialMedia.facebook" target="_blank"
+                                    class="social-btn facebook">
+                                    <i class="icon">f</i>
+                                </a>
+                                <a *ngIf="establishment.socialMedia.linkedin"
+                                    [href]="establishment.socialMedia.linkedin" target="_blank"
+                                    class="social-btn linkedin">
+                                    <i class="icon">in</i>
+                                </a>
+                                <a *ngIf="establishment.socialMedia.twitter" [href]="establishment.socialMedia.twitter"
+                                    target="_blank" class="social-btn twitter">
+                                    <i class="icon">𝕏</i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: MAP -->
+                    <div class="contact-map">
+                        <app-map-link *ngIf="establishment.location.coordinates"
+                            [latitude]="establishment.location.coordinates.lat"
+                            [longitude]="establishment.location.coordinates.lng"
+                            [establishmentName]="establishment.name" [address]="establishment.location.address">
+                        </app-map-link>
+
+                        <div *ngIf="!establishment.location.coordinates" class="map-placeholder">
+                            <p>📍 Carte non disponible</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="back-action">
+        <button class="btn-back" (click)="goBack()">
+            ← Retour aux établissements
+        </button>
+    </div>
+</div>
+
+<!-- LOADING STATE -->
+<div class="loading-container" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Chargement des informations...</p>
+</div>

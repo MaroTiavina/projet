@@ -1,0 +1,195 @@
+<div class="enrollments-container">
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">Mes inscriptions</h1>
+            <p class="page-subtitle">Gérez vos candidatures et suivez leur avancement en temps réel.</p>
+        </div>
+        <button class="btn-new-enrollment" routerLink="/student/establishments">
+            <i class="icon-add">+</i>
+            Nouvelle inscription
+        </button>
+    </div>
+
+    <!-- ACTION ALERT -->
+    <div class="alert-banner" *ngIf="showActionAlert">
+        <div class="alert-icon">
+            <i class="icon-warning">⚠</i>
+        </div>
+        <div class="alert-content">
+            <h3 class="alert-title">Action requise</h3>
+            <p class="alert-message">
+                Attention : Il manque votre relevé de notes pour le dossier
+                <strong>#402 - Master Design</strong>.
+            </p>
+        </div>
+        <button class="btn-alert-action">Ajouter le document</button>
+        <button class="btn-alert-close" (click)="dismissAlert()">×</button>
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="search-filters-section">
+        <div class="search-box">
+            <i class="search-icon">🔍</i>
+            <input type="text" class="search-input" placeholder="Rechercher une formation, un établissement..."
+                [(ngModel)]="searchQuery" />
+        </div>
+
+        <div class="filters">
+            <select class="filter-select" [(ngModel)]="statusFilter">
+                <option value="">Statut</option>
+                <option value="action-requise">Action Requise</option>
+                <option value="en-cours">En cours d'examen</option>
+                <option value="admis">Admis définitivement</option>
+                <option value="archive">Archivé</option>
+            </select>
+
+            <select class="filter-select" [(ngModel)]="yearFilter">
+                <option value="">Année scolaire</option>
+                <option *ngFor="let year of getUniqueYears()" [value]="year">{{ year }}</option>
+            </select>
+
+            <select class="filter-select" [(ngModel)]="establishmentFilter">
+                <option value="">Établissement</option>
+            </select>
+
+            <button class="btn-filter-advanced">
+                <i class="icon-filter">⚙</i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ENROLLMENTS TABLE -->
+    <div class="enrollments-table">
+        <!-- Table Header -->
+        <div class="table-header">
+            <div class="header-cell col-formation">Formation / Établissement</div>
+            <div class="header-cell col-date">Date & ID</div>
+            <div class="header-cell col-status">Statut</div>
+            <div class="header-cell col-actions">Action</div>
+        </div>
+
+        <!-- Table Body -->
+        <div class="table-body">
+            <div class="table-row" *ngFor="let enrollment of filteredEnrollments"
+                [class.row-warning]="enrollment.status === 'action-requise'" (click)="viewDetails(enrollment)">
+                <!-- Formation & Establishment -->
+                <div class="cell col-formation">
+                    <div class="enrollment-info">
+                        <div class="establishment-logo">{{ enrollment.logo }}</div>
+                        <div class="enrollment-details">
+                            <h3 class="formation-name">{{ enrollment.formation }}</h3>
+                            <p class="establishment-name">{{ enrollment.establishment }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date & ID -->
+                <div class="cell col-date">
+                    <div class="date-info">
+                        <p class="enrollment-date">{{ enrollment.date }}</p>
+                        <p class="dossier-id">Dossier {{ enrollment.dossierId }}</p>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="cell col-status">
+                    <span class="status-badge" [class.status-warning]="enrollment.status === 'action-requise'"
+                        [class.status-progress]="enrollment.status === 'en-cours'"
+                        [class.status-success]="enrollment.status === 'admis'"
+                        [class.status-archive]="enrollment.status === 'archive'">
+                        {{ enrollment.statusLabel }}
+                    </span>
+                </div>
+
+                <!-- Actions -->
+                <div class="cell col-actions">
+                    <button class="btn-actions">⋮</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="filteredEnrollments.length === 0">
+        <div class="empty-icon">📋</div>
+        <h3 class="empty-title">Aucune inscription trouvée</h3>
+        <p class="empty-message">Modifiez vos filtres ou commencez une nouvelle inscription.</p>
+    </div>
+</div>
+
+<!-- DETAILS SIDE PANEL -->
+<div class="details-overlay" *ngIf="showDetailsPanel" (click)="closeDetailsPanel()"></div>
+<div class="details-panel" [class.panel-open]="showDetailsPanel">
+    <div class="panel-header" *ngIf="selectedEnrollment">
+        <h2 class="panel-title">Détails du dossier {{ selectedEnrollment.id }}</h2>
+        <button class="btn-close-panel" (click)="closeDetailsPanel()">×</button>
+    </div>
+
+    <div class="panel-content" *ngIf="selectedEnrollment">
+        <!-- CHRONOLOGY SECTION -->
+        <div class="panel-section">
+            <h3 class="section-title">Chronologie</h3>
+            <div class="chronology-timeline">
+                <div class="timeline-item" *ngFor="let item of selectedEnrollment.chronology"
+                    [class.item-completed]="item.completed" [class.item-warning]="item.warning">
+                    <div class="timeline-marker">
+                        <i class="marker-icon" *ngIf="item.completed && !item.warning">✓</i>
+                        <i class="marker-icon warning" *ngIf="item.warning">!</i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4 class="timeline-title">{{ item.title }}</h4>
+                        <p class="timeline-date">{{ item.date }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOCUMENTS SECTION -->
+        <div class="panel-section">
+            <h3 class="section-title">Documents</h3>
+            <div class="documents-list">
+                <div class="document-item" *ngFor="let doc of selectedEnrollment.documents"
+                    [class.doc-completed]="doc.status === 'completed'" [class.doc-required]="doc.status === 'required'">
+                    <div class="doc-icon">
+                        <i *ngIf="doc.status === 'completed'">✓</i>
+                        <i *ngIf="doc.status === 'required'">!</i>
+                    </div>
+                    <div class="doc-info">
+                        <h4 class="doc-name">{{ doc.name }}</h4>
+                        <p class="doc-size" *ngIf="doc.size">{{ doc.size }}</p>
+                        <p class="doc-status" *ngIf="doc.status === 'required'">Requis</p>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-doc-action" *ngIf="doc.status === 'completed'" (click)="viewDocument(doc)">
+                            <i class="icon-view">👁</i>
+                        </button>
+                        <button class="btn-doc-action upload" *ngIf="doc.status === 'required'"
+                            (click)="uploadDocument(doc)">
+                            <i class="icon-upload">⬆</i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Progress -->
+            <div class="document-progress">
+                <div class="progress-info">
+                    <span class="progress-label">Progression</span>
+                    <span class="progress-value">{{ getDocumentProgress() }}%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" [style.width.%]="getDocumentProgress()"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT BUTTON -->
+        <div class="panel-section">
+            <button class="btn-contact-service" (click)="contactService()">
+                <i class="icon-contact">✉</i>
+                Contacter le service
+            </button>
+        </div>
+    </div>
+</div>

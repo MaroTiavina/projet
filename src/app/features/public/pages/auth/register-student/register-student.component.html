@@ -1,0 +1,406 @@
+<div class="registration-page">
+    <!-- GLOBAL HEADER -->
+    <header class="global-header">
+        <div class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <span class="logo-text">Plateforme Étudiant</span>
+        </div>
+        <div class="header-actions">
+            <a href="#" class="link-help">Besoin d'aide ?</a>
+            <span class="divider"></span>
+            <span class="login-text">Déjà un compte ? <a routerLink="/login" class="link-login">Se connecter</a></span>
+        </div>
+    </header>
+
+    <!-- MAIN CARD -->
+    <main class="main-card">
+        <!-- LEFT PANEL: FORM -->
+        <div class="left-panel">
+            <ng-container *ngIf="!submitSuccess; else successTpl">
+
+                <!-- STEPPER -->
+                <div class="stepper-wrapper">
+                    <div class="step-item" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+                        <div class="step-circle">1</div>
+                        <span class="step-label">Identité</span>
+                    </div>
+                    <div class="step-line" [class.active]="currentStep > 1"></div>
+                    <div class="step-item" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+                        <div class="step-circle">2</div>
+                        <span class="step-label">Contact</span>
+                    </div>
+                    <div class="step-line" [class.active]="currentStep > 2"></div>
+                    <div class="step-item" [class.active]="currentStep >= 3" [class.completed]="currentStep > 3">
+                        <div class="step-circle">3</div>
+                        <span class="step-label">Académique</span>
+                    </div>
+                    <div class="step-line" [class.active]="currentStep > 3"></div>
+                    <div class="step-item" [class.active]="currentStep >= 4" [class.completed]="currentStep > 4">
+                        <div class="step-circle">4</div>
+                        <span class="step-label">Sécurité</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1: IDENTITY -->
+                <div *ngIf="currentStep === 1" class="step-content">
+                    <h1 class="step-title">Qui êtes-vous ?</h1>
+                    <p class="step-subtitle">Commençons par les présentations. Ces informations nous permettent de créer
+                        votre dossier étudiant unique.</p>
+
+                    <form [formGroup]="identityForm" class="form-grid">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Prénom</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-user"></i>
+                                    <input type="text" formControlName="firstName" placeholder="Ex: Thomas">
+                                </div>
+                            </div>
+                            <div class="form-group half">
+                                <label>Nom</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-id-card"></i>
+                                    <input type="text" formControlName="lastName" placeholder="Ex: Dubois">
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="identityForm.get('lastName')?.touched && identityForm.get('lastName')?.invalid">
+                                    Le nom est requis.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Date de naissance <i class="info-icon fas fa-info-circle"></i></label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-calendar-alt"></i>
+                                    <input type="date" formControlName="birthDate">
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="identityForm.get('birthDate')?.touched && identityForm.get('birthDate')?.invalid">
+                                    Date requise.
+                                </div>
+                                <div class="warning-msg" *ngIf="isMinor">
+                                    <i class="fas fa-exclamation-triangle"></i> Accord parental requis.
+                                </div>
+                            </div>
+                            <div class="form-group half">
+                                <label>Nationalité</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-globe"></i>
+                                    <select formControlName="nationality">
+                                        <option value="Malagasy">Malagasy</option>
+                                        <option value="Française">Française</option>
+                                        <option value="Autre">Autre</option>
+                                    </select>
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="identityForm.get('nationality')?.touched && identityForm.get('nationality')?.invalid">
+                                    Nationalité requise.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STEP 2: CONTACT -->
+                <div *ngIf="currentStep === 2" class="step-content">
+                    <h1 class="step-title">Vos coordonnées</h1>
+                    <p class="step-subtitle">Comment pouvons-nous vous contacter pour la suite de votre inscription ?
+                    </p>
+
+                    <form [formGroup]="contactForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Email personnel</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon fas fa-envelope"></i>
+                                <input type="email" formControlName="email" placeholder="thomas.dubois@email.com">
+                            </div>
+                            <div class="error-msg"
+                                *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid">
+                                Email valide requis.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Téléphone mobile</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon fas fa-phone"></i>
+                                <input type="tel" formControlName="phone" placeholder="+261 34 00 000 00">
+                            </div>
+                            <div class="error-msg"
+                                *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.invalid">
+                                Téléphone valide requis.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Adresse complète</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon fas fa-map-marker-alt"></i>
+                                <input type="text" formControlName="address" placeholder="Lot, Quartier, Ville">
+                            </div>
+                            <div class="error-msg"
+                                *ngIf="contactForm.get('address')?.touched && contactForm.get('address')?.invalid">
+                                Adresse requise.
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Ville</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-city"></i>
+                                    <input type="text" formControlName="city" placeholder="Antananarivo">
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="contactForm.get('city')?.touched && contactForm.get('city')?.invalid">
+                                    Ville requise.
+                                </div>
+                            </div>
+                            <div class="form-group half">
+                                <label>Région</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-map"></i>
+                                    <input type="text" formControlName="region" placeholder="Analamanga">
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="contactForm.get('region')?.touched && contactForm.get('region')?.invalid">
+                                    Région requise.
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STEP 3: ACADEMIC -->
+                <div *ngIf="currentStep === 3" class="step-content">
+                    <h1 class="step-title">Parcours Académique</h1>
+                    <p class="step-subtitle">Dites-nous en plus sur votre scolarité actuelle.</p>
+
+                    <form [formGroup]="academicForm" class="form-grid">
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Niveau actuel</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-graduation-cap"></i>
+                                    <select formControlName="currentLevel">
+                                        <option value="">Sélectionner</option>
+                                        <option value="Terminale">Terminale</option>
+                                        <option value="Bac+1">Bac +1</option>
+                                        <option value="Licence">Licence</option>
+                                        <option value="Master">Master</option>
+                                    </select>
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="academicForm.get('currentLevel')?.touched && academicForm.get('currentLevel')?.invalid">
+                                    Niveau requis.
+                                </div>
+                            </div>
+                            <div class="form-group half">
+                                <label>Série / Filière</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-book"></i>
+                                    <input type="text" formControlName="currentClass" placeholder="Ex: Série C">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Établissement d'origine</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon fas fa-university"></i>
+                                <input type="text" formControlName="originEstablishment"
+                                    placeholder="Nom du lycée ou université">
+                            </div>
+                            <div class="error-msg"
+                                *ngIf="academicForm.get('originEstablishment')?.touched && academicForm.get('originEstablishment')?.invalid">
+                                Établissement requis.
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Objectif visé</label>
+                            <div class="input-wrapper textarea-wrapper">
+                                <textarea formControlName="formationGoal"
+                                    placeholder="Quel diplôme ou carrière visez-vous ?"></textarea>
+                            </div>
+                            <div class="error-msg"
+                                *ngIf="academicForm.get('formationGoal')?.touched && academicForm.get('formationGoal')?.invalid">
+                                Objectif requis.
+                            </div>
+                        </div>
+
+                        <!-- PARENT FORM (Conditional) -->
+                        <div *ngIf="isMinor" class="parent-section">
+                            <div class="divider-line"></div>
+                            <h3>Informations Parent / Tuteur (Mineur)</h3>
+
+                            <div class="form-group">
+                                <label>Nom complet du parent</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-user-friends"></i>
+                                    <input type="text" formControlName="parentFullName" placeholder="Nom et Prénoms">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>Lien</label>
+                                    <div class="input-wrapper">
+                                        <select formControlName="relationship">
+                                            <option value="Père">Père</option>
+                                            <option value="Mère">Mère</option>
+                                            <option value="Tuteur">Tuteur</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group half">
+                                    <label>Téléphone parent</label>
+                                    <div class="input-wrapper">
+                                        <i class="input-icon fas fa-phone"></i>
+                                        <input type="tel" formControlName="parentPhone">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+
+
+                <!-- STEP 4: SECURITY -->
+                <div *ngIf="currentStep === 4" class="step-content">
+                    <h1 class="step-title">Sécurisez votre compte</h1>
+                    <p class="step-subtitle">Définissez vos identifiants de connexion pour accéder à la plateforme.</p>
+
+                    <form [formGroup]="accountForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Email de connexion</label>
+                            <div class="input-wrapper">
+                                <i class="input-icon fas fa-at"></i>
+                                <input type="email" formControlName="accountEmail" placeholder="Votre email principal">
+                            </div>
+                            <div class="error-msg"
+                                *ngIf="accountForm.get('accountEmail')?.touched && accountForm.get('accountEmail')?.invalid">
+                                Email invalide.
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group half">
+                                <label>Mot de passe</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-lock"></i>
+                                    <input type="password" formControlName="password" placeholder="8+ caractères">
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="accountForm.get('password')?.touched && accountForm.get('password')?.invalid">
+                                    Min 8 caractères.
+                                </div>
+                            </div>
+                            <div class="form-group half">
+                                <label>Confirmation</label>
+                                <div class="input-wrapper">
+                                    <i class="input-icon fas fa-lock"></i>
+                                    <input type="password" formControlName="confirmPassword" placeholder="Répéter">
+                                </div>
+                                <div class="error-msg"
+                                    *ngIf="accountForm.hasError('passwordMismatch') && accountForm.get('confirmPassword')?.touched">
+                                    Ne correspond pas.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group checkboxes">
+                            <label class="check-label">
+                                <input type="checkbox" formControlName="termsAccepted">
+                                <span>J'accepte les conditions d'utilisation</span>
+                            </label>
+                            <div class="error-msg"
+                                *ngIf="accountForm.get('termsAccepted')?.touched && accountForm.get('termsAccepted')?.invalid">
+                                Requis.
+                            </div>
+
+                            <label class="check-label" style="margin-top: 0.5rem;">
+                                <input type="checkbox" formControlName="declarationHonor">
+                                <span>Je certifie l'exactitude des informations.</span>
+                            </label>
+                            <div class="error-msg"
+                                *ngIf="accountForm.get('declarationHonor')?.touched && accountForm.get('declarationHonor')?.invalid">
+                                Requis.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+                <!-- CONFIDENTIALITY BOX (Visible on all steps) -->
+                <div class="confidentiality-box">
+                    <div class="icon-shield">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="text-content">
+                        <strong>Confidentialité des données</strong>
+                        <p>Vos informations personnelles sont chiffrées et ne seront partagées qu'avec les
+                            établissements de votre choix.</p>
+                    </div>
+                </div>
+
+                <!-- ACTIONS FOOTER -->
+                <div class="actions-footer">
+                    <button class="btn-prev" (click)="prevStep()" [disabled]="currentStep === 1">
+                        <i class="fas fa-arrow-left"></i> Précédent
+                    </button>
+
+                    <button class="btn-next" (click)="nextStep()" *ngIf="currentStep < totalSteps">
+                        Suivant <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <button class="btn-next" (click)="submitRegistration()" *ngIf="currentStep === totalSteps"
+                        [disabled]="isSubmitting">
+                        {{ isSubmitting ? 'Finalisation...' : 'Créer mon compte' }} <i class="fas fa-check"></i>
+                    </button>
+                </div>
+            </ng-container>
+
+            <!-- SUCCESS TEMPLATE -->
+            <ng-template #successTpl>
+                <div class="success-content">
+                    <div class="success-icon">🎉</div>
+                    <h1>Compte créé !</h1>
+                    <p>Bienvenue sur la plateforme. Connectez-vous pour finaliser votre dossier.</p>
+                    <a routerLink="/login" class="btn-next btn-login">Se connecter</a>
+                </div>
+            </ng-template>
+
+        </div>
+
+        <!-- RIGHT PANEL: INFO (Blue) -->
+        <div class="right-panel">
+            <div class="panel-content">
+                <h1>Rejoignez la communauté étudiante de demain</h1>
+                <p>Accédez à des milliers de ressources, connectez-vous avec vos futurs établissements et simplifiez vos
+                    démarches administratives.</p>
+
+                <div class="testimonial-card">
+                    <div class="avatars">
+                        <!-- Using UI Avatars for demo -->
+                        <img src="https://ui-avatars.com/api/?name=Alice&background=random" class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=Bob&background=random" class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=Charlie&background=random" class="avatar">
+                    </div>
+                    <strong>+ 45k étudiants</strong>
+                    <div class="quote">
+                        “L'inscription est super rapide et intuitive. J'ai trouvé mon alternance en 2 semaines !”
+                    </div>
+                </div>
+            </div>
+            <!-- Background illustration/shape could go here -->
+            <div class="bg-shape"></div>
+        </div>
+    </main>
+
+    <!-- FOOTER LINKS -->
+    <div class="page-footer">
+        <a href="#">Politique de confidentialité</a>
+        <span class="dot">•</span>
+        <a href="#">Conditions d'utilisation</a>
+    </div>
+</div>
